@@ -1,0 +1,980 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SofA²rt | Mimarlık ve İç Mimarlık</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #f6f2eb;
+  --beige: #e9e0d3;
+  --brown: #514438;
+  --dark: #28231e;
+  --gold: #a68b65;
+  --white: #fffdf9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+section {
+  padding: 110px 9%;
+}
+
+.section-label {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 4.5vw, 55px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.section-description {
+  color: #777067;
+  line-height: 1.9;
+  font-size: 14px;
+  max-width: 560px;
+  margin-top: 20px;
+}
+
+/* NAVIGATION */
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(246,242,235,.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(81,68,56,.1);
+}
+
+.navbar {
+  min-height: 82px;
+  padding: 0 9%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 11px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+  height: 100vh;
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  padding: 0 9%;
+  position: relative;
+  background:
+    linear-gradient(90deg, rgba(25,22,19,.68), rgba(25,22,19,.15)),
+    url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=90') center/cover;
+}
+
+.hero-content {
+  color: white;
+  max-width: 720px;
+  padding-top: 65px;
+}
+
+.hero-small {
+  color: #e4d2b7;
+  letter-spacing: 5px;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(50px, 7vw, 88px);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.hero p {
+  margin-top: 27px;
+  line-height: 1.9;
+  font-size: 14px;
+  color: #eee7dd;
+  max-width: 490px;
+}
+
+.hero-line {
+  width: 65px;
+  height: 1px;
+  background: #c6a77c;
+  margin-top: 35px;
+}
+
+/* ABOUT */
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 90px;
+}
+
+.about-image {
+  height: 570px;
+  overflow: hidden;
+}
+
+.about-image img {
+  height: 100%;
+  transition: transform .8s;
+}
+
+.about-image:hover img {
+  transform: scale(1.04);
+}
+
+.about-text p {
+  color: #777067;
+  font-size: 14px;
+  line-height: 2;
+  margin-top: 22px;
+}
+
+.about-signature {
+  margin-top: 35px;
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 21px;
+}
+
+/* SERVICES */
+
+.services {
+  background: var(--white);
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.service-card {
+  padding: 42px 30px;
+  border: 1px solid #e8dfd3;
+  min-height: 225px;
+  transition: .4s;
+  background: var(--white);
+}
+
+.service-card:hover {
+  background: var(--brown);
+  color: white;
+  transform: translateY(-7px);
+}
+
+.service-card .symbol {
+  font-family: 'Playfair Display', serif;
+  font-size: 31px;
+  color: var(--gold);
+  margin-bottom: 28px;
+}
+
+.service-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin-bottom: 13px;
+}
+
+.service-card p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #81796f;
+}
+
+.service-card:hover p {
+  color: #e5ddd2;
+}
+
+/* DESIGN APPROACH */
+
+.approach {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 85px;
+  align-items: center;
+}
+
+.approach-image {
+  height: 520px;
+}
+
+.approach-image img {
+  height: 100%;
+}
+
+.approach-text p {
+  font-size: 14px;
+  color: #777067;
+  line-height: 2;
+  margin-top: 22px;
+}
+
+/* MATERIALS */
+
+.materials {
+  background: var(--beige);
+}
+
+.material-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 55px;
+}
+
+.material-item {
+  overflow: hidden;
+}
+
+.material-item img {
+  height: 300px;
+  transition: .7s;
+}
+
+.material-item:hover img {
+  transform: scale(1.04);
+}
+
+.material-item h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 400;
+  margin-top: 20px;
+}
+
+.material-item p {
+  font-size: 12px;
+  color: #777067;
+  margin-top: 8px;
+}
+
+/* PROCESS */
+
+.process {
+  background: var(--white);
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-top: 65px;
+}
+
+.process-item {
+  border-top: 1px solid #c5ae90;
+  padding-top: 25px;
+}
+
+.process-item span {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  color: var(--gold);
+}
+
+.process-item h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 400;
+  margin: 18px 0 12px;
+}
+
+.process-item p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #777067;
+}
+
+/* 3D */
+
+.visualization {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.visualization-image {
+  height: 490px;
+}
+
+.visualization-image img {
+  height: 100%;
+}
+
+.visualization-text p {
+  color: #777067;
+  font-size: 14px;
+  line-height: 2;
+  margin-top: 22px;
+}
+
+/* GALLERY */
+
+.gallery {
+  background: var(--white);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 55px;
+}
+
+.gallery-item {
+  height: 390px;
+  overflow: hidden;
+}
+
+.gallery-item img {
+  height: 100%;
+  transition: .8s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+/* TEAM */
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 45px;
+  max-width: 850px;
+  margin: 55px auto 0;
+}
+
+.team-card {
+  text-align: center;
+}
+
+.team-card img {
+  height: 430px;
+  object-position: center 30%;
+  margin-bottom: 25px;
+}
+
+.team-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-weight: 400;
+}
+
+.team-card p {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-top: 10px;
+}
+
+/* FAQ */
+
+.faq {
+  background: var(--white);
+}
+
+.faq-list {
+  max-width: 850px;
+  margin: 45px auto 0;
+}
+
+.faq-item {
+  border-bottom: 1px solid #e5ddd2;
+  padding: 25px 0;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  list-style: none;
+}
+
+.faq-item summary::after {
+  content: '+';
+  float: right;
+  color: var(--gold);
+}
+
+.faq-item[open] summary::after {
+  content: '−';
+}
+
+.faq-item p {
+  color: #777067;
+  font-size: 13px;
+  line-height: 1.9;
+  margin-top: 18px;
+}
+
+/* CONTACT */
+
+.contact {
+  background: var(--brown);
+  color: var(--white);
+  text-align: center;
+}
+
+.contact .section-label {
+  color: #d0b28a;
+}
+
+.contact .section-title {
+  max-width: 700px;
+  margin: auto;
+}
+
+.contact p {
+  color: #e0d7cc;
+  font-size: 13px;
+  line-height: 2;
+  margin: 25px auto;
+  max-width: 550px;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.contact-links a {
+  border: 1px solid #bba487;
+  padding: 15px 25px;
+  font-size: 12px;
+  transition: .3s;
+}
+
+.contact-links a:hover {
+  background: var(--cream);
+  color: var(--brown);
+}
+
+footer {
+  background: #211d19;
+  color: #d8cfc3;
+  text-align: center;
+  padding: 30px 15px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+footer span {
+  color: #c2a47b;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+  section {
+    padding: 80px 7%;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 9px;
+  }
+
+  .about, .approach, .visualization {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 560px) {
+  .navbar {
+    min-height: 72px;
+    padding: 0 6%;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+
+  .nav-links a {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+
+  .hero {
+    min-height: 650px;
+    height: 90vh;
+    padding: 0 7%;
+  }
+
+  .services-grid,
+  .material-grid,
+  .gallery-grid,
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+
+  .about-image,
+  .approach-image,
+  .visualization-image {
+    height: 370px;
+  }
+
+  .gallery-item {
+    height: 290px;
+  }
+
+  .team-card img {
+    height: 390px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+    <a href="#anasayfa" class="logo">SofA<span>²</span>rt</a>
+
+    <ul class="nav-links">
+      <li><a href="#hakkimizda">HAKKIMIZDA</a></li>
+      <li><a href="#hizmetler">HİZMETLER</a></li>
+      <li><a href="#projeler">PROJELER</a></li>
+      <li><a href="#ekip">EKİBİMİZ</a></li>
+      <li><a href="#iletisim">İLETİŞİM</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="anasayfa">
+  <div class="hero-content">
+    <div class="hero-small">Architecture & Interior Design</div>
+    <h1>Yaşam alanlarına<br>değer katan<br>tasarımlar.</h1>
+    <p>
+      SofA²rt olarak mimariyi estetik, işlevsellik ve
+      zamansız tasarım anlayışıyla buluşturuyoruz.
+    </p>
+    <div class="hero-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="hakkimizda">
+  <div class="about-image">
+    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="Modern mimari iç mekân">
+  </div>
+
+  <div class="about-text">
+    <div class="section-label">SofA²rt Hakkında</div>
+    <h2 class="section-title">Estetik ve işlevselliğin dengesi.</h2>
+
+    <p>
+      SofA²rt, mimari ve iç mimarlık alanlarında özgün,
+      işlevsel ve estetik mekânlar oluşturma hedefiyle
+      çalışmalarını sürdürmektedir.
+    </p>
+
+    <p>
+      Her projeyi kendi ihtiyaçları, karakteri ve
+      hikâyesi doğrultusunda ele alıyor; detaylara
+      önem veren bütüncül bir tasarım yaklaşımı benimsiyoruz.
+    </p>
+
+    <p>
+      Sude Gökçöl Demircan ve Kadir Haşim Demircan,
+      İstanbul Kültür Üniversitesi mezunu olarak
+      mimari ve iç mekân tasarımı alanlarında
+      çalışmalarını sürdürmektedir.
+    </p>
+
+    <div class="about-signature">SofA²rt Studio</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="hizmetler">
+  <div class="section-heading">
+    <div class="section-label">Neler Yapıyoruz?</div>
+    <h2 class="section-title">Hizmetlerimiz</h2>
+    <p class="section-description" style="margin-left:auto;margin-right:auto">
+      Fikir aşamasından uygulamaya kadar mekânın
+      her aşamasında tasarım odaklı çözümler sunuyoruz.
+    </p>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="symbol">⌂</div>
+      <h3>Mimari Proje</h3>
+      <p>İhtiyaçlara ve mekânın karakterine uygun mimari tasarım çözümleri.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="symbol">◇</div>
+      <h3>İç Mimarlık</h3>
+      <p>Estetik, konfor ve işlevselliği bir araya getiren iç mekân tasarımları.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="symbol">⌂</div>
+      <h3>Villa Tasarımı</h3>
+      <p>Yaşam alışkanlıklarına uygun, özgün ve bütüncül villa tasarımları.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="symbol">◈</div>
+      <h3>3D Görselleştirme</h3>
+      <p>Tasarım fikirlerini gerçekçi üç boyutlu görsellerle ifade etme.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="symbol">⌁</div>
+      <h3>Uygulama</h3>
+      <p>Tasarım kararlarının mekâna doğru şekilde aktarılması için uygulama desteği.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="symbol">✧</div>
+      <h3>Danışmanlık</h3>
+      <p>Mekân, malzeme ve tasarım kararlarında profesyonel danışmanlık.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- DESIGN APPROACH -->
+
+<section class="approach">
+  <div class="approach-text">
+    <div class="section-label">Tasarım Felsefemiz</div>
+    <h2 class="section-title">Sade çizgiler,<br>güçlü karakter.</h2>
+
+    <p>
+      Tasarım yaklaşımımızın merkezinde zamansızlık,
+      sadelik ve mekânsal bütünlük yer alır.
+      Her detayın bir amaca hizmet etmesini önemseriz.
+    </p>
+
+    <p>
+      Doğal dokular, dengeli renk paletleri,
+      ışık ve malzeme birlikteliğiyle
+      kullanıcıya özel mekânlar tasarlamayı hedefleriz.
+    </p>
+  </div>
+
+  <div class="approach-image">
+    <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85" alt="Zamansız iç mimari tasarım">
+  </div>
+</section>
+
+<!-- MATERIALS -->
+
+<section class="materials">
+  <div class="section-heading">
+    <div class="section-label">Doğal Dokular</div>
+    <h2 class="section-title">Malzeme ve Renk Dünyamız</h2>
+    <p class="section-description" style="margin-left:auto;margin-right:auto">
+      Malzemelerin dokusu ve renklerin uyumuyla
+      mekânlara karakter kazandırıyoruz.
+    </p>
+  </div>
+
+  <div class="material-grid">
+    <div class="material-item">
+      <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85" alt="Doğal taş ve mermer">
+      <h3>Doğal Taş</h3>
+      <p>Doğallık ve zamansızlık.</p>
+    </div>
+
+    <div class="material-item">
+      <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85" alt="Ahşap ve doğal malzemeler">
+      <h3>Ahşap Dokular</h3>
+      <p>Sıcaklık ve sadelik.</p>
+    </div>
+
+    <div class="material-item">
+      <img src="https://images.unsplash.com/photo-1615874694520-474822394e73?auto=format&fit=crop&w=900&q=85" alt="Bej tonlarında iç mekân">
+      <h3>Nötr Tonlar</h3>
+      <p>Denge ve huzur.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+
+<section class="process">
+  <div class="section-heading">
+    <div class="section-label">Birlikte Nasıl İlerliyoruz?</div>
+    <h2 class="section-title">Proje Sürecimiz</h2>
+  </div>
+
+  <div class="process-grid">
+    <div class="process-item">
+      <span>01</span>
+      <h3>Tanışma</h3>
+      <p>İhtiyaçları, beklentileri ve projenin kapsamını birlikte değerlendiriyoruz.</p>
+    </div>
+
+    <div class="process-item">
+      <span>02</span>
+      <h3>Tasarım</h3>
+      <p>Konsept, yerleşim ve tasarım kararlarını geliştiriyoruz.</p>
+    </div>
+
+    <div class="process-item">
+      <span>03</span>
+      <h3>Görselleştirme</h3>
+      <p>Tasarımın mekânda nasıl görüneceğini üç boyutlu çalışmalarla aktarıyoruz.</p>
+    </div>
+
+    <div class="process-item">
+      <span>04</span>
+      <h3>Uygulama</h3>
+      <p>Projenin uygulama aşamasına yönelik çözümler ve destek sunuyoruz.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3D VISUALIZATION -->
+
+<section class="visualization">
+  <div class="visualization-image">
+    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85" alt="Mimari görselleştirme örneği">
+  </div>
+
+  <div class="visualization-text">
+    <div class="section-label">Hayalden Gerçeğe</div>
+    <h2 class="section-title">3D Görselleştirme</h2>
+
+    <p>
+      Tasarım kararlarını henüz uygulama başlamadan
+      önce mekânsal olarak değerlendirmek,
+      proje sürecinin önemli bir parçasıdır.
+    </p>
+
+    <p>
+      Üç boyutlu görselleştirme çalışmalarıyla
+      mekânın atmosferini, malzeme ilişkilerini
+      ve tasarım bütünlüğünü daha anlaşılır
+      hâle getirmeyi amaçlıyoruz.
+    </p>
+  </div>
+</section>
+
+<!-- PROJECT GALLERY -->
+
+<section class="gallery" id="projeler">
+  <div class="section-heading">
+    <div class="section-label">Görsel Seçkimiz</div>
+    <h2 class="section-title">Mekânlardan İlham</h2>
+    <p class="section-description" style="margin-left:auto;margin-right:auto">
+      Mimari ve iç mekân tasarımına dair
+      ilham veren örnek görseller.
+    </p>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85" alt="İç mekân örneği">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="Modern salon örneği">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85" alt="Modern mimari örneği">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85" alt="Modern yaşam alanı">
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+
+<section id="ekip">
+  <div class="section-heading">
+    <div class="section-label">SofA²rt Ekibi</div>
+    <h2 class="section-title">Tasarımın Ardındaki İsimler</h2>
+  </div>
+
+  <div class="team-grid">
+    <div class="team-card">
+      <img src="sude.png" alt="Sude Gökçöl Demircan">
+      <h3>Sude Gökçöl Demircan</h3>
+      <p>MİMAR & İÇ MİMAR</p>
+    </div>
+
+    <div class="team-card">
+      <img src="kadir.png" alt="Kadir Haşim Demircan">
+      <h3>Kadir Haşim Demircan</h3>
+      <p>MİMAR & İÇ MİMAR</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="faq">
+  <div class="section-heading">
+    <div class="section-label">Merak Edilenler</div>
+    <h2 class="section-title">Sıkça Sorulan Sorular</h2>
+  </div>
+
+  <div class="faq-list">
+
+    <details class="faq-item">
+      <summary>Hangi alanlarda hizmet veriyorsunuz?</summary>
+      <p>Mimari proje, iç mimarlık, villa tasarımı, 3D görselleştirme, uygulama ve danışmanlık alanlarında hizmet sunuyoruz.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Proje süreci nasıl başlıyor?</summary>
+      <p>İlk görüşmede ihtiyaçlarınızı ve beklentilerinizi değerlendirerek projenin kapsamını birlikte belirliyoruz.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>3D görselleştirme hizmetiniz var mı?</summary>
+      <p>Evet. Tasarım fikirlerinin üç boyutlu görsellerle ifade edilmesine yönelik çalışmalar sunuyoruz.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Nasıl iletişime geçebilirim?</summary>
+      <p>Telefon veya e-posta aracılığıyla bizimle iletişime geçerek projeniz hakkında bilgi paylaşabilirsiniz.</p>
+    </details>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="iletisim">
+  <div class="section-label">İletişime Geçin</div>
+  <h2 class="section-title">Hayalinizdeki mekânı<br>birlikte tasarlayalım.</h2>
+
+  <p>
+    Yeni projeniz, tasarım fikirleriniz veya
+    iş birliği talepleriniz için bizimle iletişime geçebilirsiniz.
+  </p>
+
+  <div class="contact-links">
+    <a href="mailto:sudegkcl01@gmail.com">E-POSTA GÖNDER</a>
+    <a href="tel:+905365688757">KADİR BEY</a>
+    <a href="tel:+905368585993">SUDE HANIM</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 <span>SofA²rt</span> — Mimarlık ve İç Mimarlık</p>
+</footer>
+
+</body>
+</html>
+
