@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -6,1624 +5,1210 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SofA²rt | Mimarlık ve İç Mimarlık</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
+<script>
+/* SAYFA YENİLENDİĞİNDE EN BAŞA DÖN */
+
+(function(){
+
+  const nav=performance.getEntriesByType?.("navigation")?.[0];
+
+  const isReload=nav
+    ?nav.type==="reload"
+    :performance.navigation?.type===1;
+
+  if(!isReload)return;
+
+  if("scrollRestoration" in history){
+    history.scrollRestoration="manual";
+  }
+
+  if(location.hash){
+    try{
+      history.replaceState(
+        history.state,
+        "",
+        location.href.split("#")[0]
+      );
+    }catch{}
+  }
+
+  function goTop(){
+
+    const root=document.documentElement;
+
+    const previous=root.style.scrollBehavior;
+
+    root.style.scrollBehavior="auto";
+
+    window.scrollTo(0,0);
+
+    root.style.scrollBehavior=previous;
+
+  }
+
+  goTop();
+
+  window.addEventListener("pageshow",()=>{
+
+    goTop();
+
+    requestAnimationFrame(goTop);
+
+  },{once:true});
+
+})();
+</script>
+
 <style>
-
-:root {
-  --cream: #f6f2eb;
-  --beige: #e9e0d3;
-  --brown: #514438;
-  --dark: #28231e;
-  --gold: #a68b65;
-  --white: #fffdf9;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 100px;
-}
-
-body {
-  background: var(--cream);
-  color: var(--dark);
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 300;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img {
-  width: 100%;
-  display: block;
-  object-fit: cover;
-}
-
-section {
-  padding: 110px 9%;
-}
-
-.section-label {
-  color: var(--gold);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 11px;
-  margin-bottom: 20px;
-}
-
-.section-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(35px, 4.5vw, 55px);
-  font-weight: 400;
-  line-height: 1.2;
-}
-
-.section-description {
-  color: #777067;
-  line-height: 1.9;
-  font-size: 14px;
-  max-width: 560px;
-  margin: 20px auto 0;
-}
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 60px;
-}
-
-/* NAVIGATION */
-
-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 100;
-  background: rgba(246,242,235,.96);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(81,68,56,.1);
-}
-
-.navbar {
-  min-height: 95px;
-  padding: 0 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand img {
-  width: 62px;
-  height: 76px;
-  object-fit: contain;
-  background: transparent;
-}
-
-.logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 30px;
-  letter-spacing: 1px;
-  white-space: nowrap;
-}
-
-.logo span {
-  color: var(--gold);
-}
-
-.brand-subtitle {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 8px;
-  letter-spacing: 3px;
-  margin-top: 5px;
-  color: var(--brown);
-}
-
-.nav-links {
-  display: flex;
-  gap: 28px;
-  list-style: none;
-}
-
-.nav-links a {
-  font-size: 11px;
-  letter-spacing: 1px;
-  transition: .3s;
-}
-
-.nav-links a:hover {
-  color: var(--gold);
-}
-
-.menu-button {
-  display: none;
-  background: transparent;
-  border: 0;
-  font-size: 27px;
-  color: var(--brown);
-  cursor: pointer;
-}
-
-/* HERO */
-
-.hero {
-  min-height: 720px;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  padding: 0 9%;
-  position: relative;
-  background:
-    linear-gradient(90deg, rgba(25,22,19,.72), rgba(25,22,19,.15)),
-    url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=90') center/cover;
-}
-
-.hero-content {
-  color: white;
-  max-width: 720px;
-  padding-top: 95px;
-}
-
-.hero-small {
-  color: #e4d2b7;
-  letter-spacing: 5px;
-  font-size: 11px;
-  text-transform: uppercase;
-  margin-bottom: 25px;
-}
-
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(48px, 7vw, 88px);
-  font-weight: 400;
-  line-height: 1.08;
-}
-
-.hero p {
-  margin-top: 27px;
-  line-height: 1.9;
-  font-size: 14px;
-  color: #eee7dd;
-  max-width: 490px;
-}
-
-.hero-line {
-  width: 65px;
-  height: 1px;
-  background: #c6a77c;
-  margin-top: 35px;
-}
-
-.hero-button {
-  display: inline-block;
-  margin-top: 30px;
-  padding: 15px 26px;
-  border: 1px solid #c6a77c;
-  font-size: 11px;
-  letter-spacing: 2px;
-  transition: .3s;
-}
-
-.hero-button:hover {
-  background: var(--cream);
-  color: var(--brown);
-}
-
-/* ABOUT */
-
-.about {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 90px;
-}
-
-.about-image {
-  height: 570px;
-  overflow: hidden;
-}
-
-.about-image img {
-  height: 100%;
-  transition: transform .8s;
-}
-
-.about-image:hover img {
-  transform: scale(1.04);
-}
-
-.about-text p {
-  color: #777067;
-  font-size: 14px;
-  line-height: 2;
-  margin-top: 22px;
-}
-
-.about-signature {
-  margin-top: 35px;
-  font-family: 'Playfair Display', serif;
-  color: var(--gold);
-  font-size: 21px;
-}
-
-/* SERVICES */
-
-.services {
-  background: var(--white);
-}
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
-.service-card {
-  padding: 42px 30px;
-  border: 1px solid #e8dfd3;
-  min-height: 225px;
-  transition: .4s;
-  background: var(--white);
-}
-
-.service-card:hover {
-  background: var(--brown);
-  color: white;
-  transform: translateY(-7px);
-}
-
-.service-card .symbol {
-  font-family: 'Playfair Display', serif;
-  font-size: 31px;
-  color: var(--gold);
-  margin-bottom: 28px;
-}
-
-.service-card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 23px;
-  font-weight: 400;
-  margin-bottom: 13px;
-}
-
-.service-card p {
-  font-size: 12px;
-  line-height: 1.9;
-  color: #81796f;
-}
-
-.service-card:hover p {
-  color: #e5ddd2;
-}
-
-/* DESIGN APPROACH */
-
-.approach {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 85px;
-  align-items: center;
-}
-
-.approach-image {
-  height: 520px;
-  overflow: hidden;
-}
-
-.approach-image img {
-  height: 100%;
-  transition: .8s;
-}
-
-.approach-image:hover img {
-  transform: scale(1.04);
-}
-
-.approach-text p {
-  font-size: 14px;
-  color: #777067;
-  line-height: 2;
-  margin-top: 22px;
-}
-
-/* MATERIALS */
-
-.materials {
-  background: var(--beige);
-}
-
-.material-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 55px;
-}
-
-.material-item {
-  overflow: hidden;
-}
-
-.material-item img {
-  height: 300px;
-  transition: .7s;
-}
-
-.material-item:hover img {
-  transform: scale(1.04);
-}
-
-.material-item h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 22px;
-  font-weight: 400;
-  margin-top: 20px;
-}
-
-.material-item p {
-  font-size: 12px;
-  color: #777067;
-  margin-top: 8px;
-}
-
-/* PROCESS */
-
-.process {
-  background: var(--white);
-}
-
-.process-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 30px;
-  margin-top: 65px;
-}
-
-.process-item {
-  border-top: 1px solid #c5ae90;
-  padding-top: 25px;
-}
-
-.process-item span {
-  font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  color: var(--gold);
-}
-
-.process-item h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 21px;
-  font-weight: 400;
-  margin: 18px 0 12px;
-}
-
-.process-item p {
-  font-size: 12px;
-  line-height: 1.9;
-  color: #777067;
-}
-
-/* 3D VISUALIZATION */
-
-.visualization {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 80px;
-}
-
-.visualization-image {
-  height: 490px;
-  overflow: hidden;
-}
-
-.visualization-image img {
-  height: 100%;
-  transition: .8s;
-}
-
-.visualization-image:hover img {
-  transform: scale(1.04);
-}
-
-.visualization-text p {
-  color: #777067;
-  font-size: 14px;
-  line-height: 2;
-  margin-top: 22px;
-}
-
-/* PROJECT GALLERY */
-
-.gallery {
-  background: var(--white);
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 25px;
-  margin-top: 55px;
-}
-
-.gallery-item {
-  position: relative;
-  height: 390px;
-  overflow: hidden;
-}
-
-.gallery-item img {
-  height: 100%;
-  transition: .8s;
-}
-
-.gallery-item:hover img {
-  transform: scale(1.05);
-}
-
-.gallery-caption {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  padding: 35px 25px 22px;
-  color: white;
-  background: linear-gradient(transparent, rgba(25,22,19,.65));
-  font-family: 'Playfair Display', serif;
-  font-size: 23px;
-}
-
-/* TEAM */
-
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 45px;
-  max-width: 850px;
-  margin: 55px auto 0;
-}
-
-.team-card {
-  text-align: center;
-}
-
-.team-card img {
-  height: 430px;
-  object-position: center 30%;
-  margin-bottom: 25px;
-}
-
-.team-card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  font-weight: 400;
-}
-
-.team-card p {
-  color: var(--gold);
-  font-size: 12px;
-  letter-spacing: 1px;
-  margin-top: 10px;
-}
-
-/* FAQ */
-
-.faq {
-  background: var(--white);
-}
-
-.faq-list {
-  max-width: 850px;
-  margin: 45px auto 0;
-}
-
-.faq-item {
-  border-bottom: 1px solid #e5ddd2;
-  padding: 25px 0;
-}
-
-.faq-item summary {
-  cursor: pointer;
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-  list-style: none;
-}
-
-.faq-item summary::after {
-  content: '+';
-  float: right;
-  color: var(--gold);
-}
-
-.faq-item[open] summary::after {
-  content: '−';
-}
-
-.faq-item p {
-  color: #777067;
-  font-size: 13px;
-  line-height: 1.9;
-  margin-top: 18px;
-}
-
-/* CONTACT */
-
-.contact {
-  background: var(--brown);
-  color: var(--white);
-  padding: 100px 9%;
-}
-
-.contact .section-label {
-  color: #d0b28a;
-}
-
-.contact-intro {
-  max-width: 800px;
-  margin: 0 auto 65px;
-  text-align: center;
-}
-
-.contact-intro p {
-  color: #e0d7cc;
-  font-size: 14px;
-  line-height: 2;
-  margin: 25px auto;
-  max-width: 650px;
-}
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 35px;
-  align-items: stretch;
-}
-
-.contact-card {
-  border: 1px solid rgba(208,178,138,.35);
-  padding: 35px 25px;
-  background: rgba(255,255,255,.025);
-}
-
-.contact-number {
-  color: #d0b28a;
-  font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  margin-bottom: 20px;
-}
-
-.contact-card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 25px;
-  font-weight: 400;
-  margin-bottom: 18px;
-}
-
-.contact-card p {
-  color: #e0d7cc;
-  font-size: 13px;
-  line-height: 1.9;
-  margin-bottom: 20px;
-}
-
-.contact-person {
-  padding: 17px 0;
-  border-bottom: 1px solid rgba(255,255,255,.13);
-}
-
-.contact-person strong {
-  font-weight: 500;
-  display: block;
-  font-size: 13px;
-  margin-bottom: 8px;
-}
-
-.contact-person a {
-  color: #e4caa7;
-  font-size: 14px;
-  transition: .3s;
-}
-
-.contact-person a:hover {
-  color: white;
-}
-
-.contact-button {
-  display: inline-block;
-  border: 1px solid #bba487;
-  padding: 13px 18px;
-  font-size: 11px;
-  letter-spacing: 1px;
-  transition: .3s;
-  margin-top: 10px;
-}
-
-.contact-button:hover {
-  background: var(--cream);
-  color: var(--brown);
-}
-
-/* EMAIL */
-
-.email-address {
-  display: block;
-  color: #e4caa7;
-  font-size: 15px;
-  font-weight: 500;
-  padding: 20px 0;
-  margin-bottom: 15px;
-  border-top: 1px solid rgba(255,255,255,.13);
-  border-bottom: 1px solid rgba(255,255,255,.13);
-  overflow-wrap: anywhere;
-  transition: .3s;
-}
-
-.email-address:hover {
-  color: white;
-}
-
-/* INSTAGRAM */
-
-.instagram-card {
-  text-align: center;
-}
-
-.qr-frame {
-  background: white;
-  width: 170px;
-  height: 170px;
-  padding: 10px;
-  margin: 20px auto;
-  border-radius: 4px;
-}
-
-.qr-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.instagram-name {
-  display: block;
-  color: #e4caa7;
-  font-size: 14px;
-  margin: 15px 0;
-  font-weight: 500;
-}
-
-.contact-bottom {
-  margin-top: 55px;
-  padding-top: 30px;
-  border-top: 1px solid rgba(255,255,255,.15);
-  text-align: center;
-  color: #e0d7cc;
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-/* FOOTER */
-
-footer {
-  background: #211d19;
-  color: #d8cfc3;
-  text-align: center;
-  padding: 45px 15px;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-.footer-brand {
-  font-family: 'Playfair Display', serif;
-  font-size: 29px;
-  margin-bottom: 15px;
-}
-
-footer span {
-  color: #c2a47b;
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 22px;
-  margin: 20px 0;
-}
-
-.footer-links a:hover {
-  color: #c2a47b;
-}
-
-/* BACK TO TOP */
-
-.top-button {
-  position: fixed;
-  bottom: 25px;
-  right: 25px;
-  width: 44px;
-  height: 44px;
-  background: var(--brown);
-  color: white;
-  border: 1px solid var(--gold);
-  font-size: 20px;
-  cursor: pointer;
-  z-index: 90;
-  opacity: 0;
-  visibility: hidden;
-  transition: .3s;
-}
-
-.top-button.show {
-  opacity: 1;
-  visibility: visible;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 1000px) {
-
-  .navbar {
-    padding: 0 5%;
-  }
-
-  .nav-links {
-    gap: 16px;
-  }
-
-  .nav-links a {
-    font-size: 10px;
-  }
-
-  .contact-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .instagram-card {
-    grid-column: 1 / -1;
-  }
-
-}
-
-@media(max-width: 850px) {
-
-  section {
-    padding: 80px 7%;
-  }
-
-  .menu-button {
-    display: block;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background: var(--cream);
-    padding: 25px 7%;
-    flex-direction: column;
-    gap: 25px;
-    border-bottom: 1px solid var(--beige);
-  }
-
-  .nav-links.active {
-    display: flex;
-  }
-
-  .nav-links a {
-    font-size: 12px;
-  }
-
-  .about,
-  .approach,
-  .visualization {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .services-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .process-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
+:root{
+  --cream:#f6f2eb;
+  --beige:#e9e0d3;
+  --brown:#514438;
+  --dark:#28231e;
+  --gold:#a68b65;
+  --white:#fffdf9;
+  --muted:#777067;
+  --border:#ded4c6;
+}
+
+html[data-theme=dark]{
+  --cream:#211e1b;
+  --beige:#302a25;
+  --brown:#3c332b;
+  --dark:#f1e8dc;
+  --gold:#c7a87c;
+  --white:#29241f;
+  --muted:#bdb2a4;
+  --border:#4a4035;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:127px}
+body{background:var(--cream);color:var(--dark);font-family:"DM Sans",sans-serif;font-weight:300;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+img{width:100%;display:block;object-fit:cover}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+section{padding:100px 8%}
+.label{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:11px;margin-bottom:18px}
+h1,h2,h3{font-family:"Playfair Display",serif;font-weight:400}
+h2{font-size:clamp(32px,4vw,52px);line-height:1.2}
+h3{font-size:23px}
+.description{font-size:14px;line-height:1.9;color:var(--muted);margin-top:20px}
+.heading{text-align:center;max-width:760px;margin:0 auto 45px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;background:var(--brown);color:#fffdf9;border:1px solid var(--gold);font-size:12px;transition:.25s}
+.btn:hover{background:var(--gold);color:white}
+.outline{background:transparent;color:var(--dark);border:1px solid var(--border)}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* AÇILIŞ EKRANI */
+
+.splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#393128,#151310);color:#f8f1e7;pointer-events:none;overflow:hidden;animation:exit .8s 2.6s forwards}
+.splash:before{content:"";position:absolute;inset:25px;border:1px solid #b79b70;opacity:.5;animation:reveal 1.5s both}
+.splash:after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,#c1a17424 50%,transparent 58%);animation:shine 2.5s both}
+.splash img{width:95px;height:105px;padding:8px;background:#f6f2eb;object-fit:contain;z-index:1;margin-bottom:20px;animation:reveal 1.4s both}
+.splash h1{font-size:clamp(60px,12vw,130px);letter-spacing:5px;animation:reveal 1.5s .2s both;z-index:1}
+.splash span,.brand span{color:var(--gold)}
+.splash .line{width:210px;height:1px;background:#c4a679;margin:25px 0;animation:reveal 1.7s both}
+.splash p{font-size:10px;letter-spacing:4px;text-transform:uppercase;text-align:center;z-index:1}
+@keyframes reveal{from{opacity:0;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes exit{to{opacity:0;visibility:hidden;transform:scale(1.03)}}
+
+/* ÜST MENÜ */
+
+header{position:fixed;top:0;width:100%;z-index:100;background:var(--cream);border-bottom:1px solid var(--border)}
+.navbar{min-height:108px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;align-self:center;gap:12px;flex-shrink:0}
+.brand img{width:64px;height:64px;object-fit:contain;object-position:center center;align-self:center;margin:0;display:block}
+.brand div{display:flex;flex-direction:column;justify-content:center}
+.brand b{font:400 32px/1.2 "Playfair Display",serif;white-space:nowrap}
+.brand small{font-size:8px;letter-spacing:3px;color:var(--muted);margin-top:4px}
+.navlinks{display:flex;gap:23px;list-style:none;align-items:center;margin-left:auto}
+.navlinks a{font-size:11px;letter-spacing:1px;white-space:nowrap}
+.navlinks a:hover{color:var(--gold)}
+.navctl{display:flex;gap:7px;align-items:center}
+.navctl button{background:none;border:0;color:var(--muted);padding:5px;font-size:11px}
+.navctl button.active{color:var(--gold);font-weight:600}
+#theme{border:1px solid var(--border);border-radius:50%;width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;padding:0;line-height:1;color:var(--muted)}
+#theme svg{display:block;width:18px;height:18px;grid-area:1/1;stroke:currentColor;fill:none;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+#theme .sun{display:none}
+html[data-theme=dark] #theme .moon{display:none}
+html[data-theme=dark] #theme .sun{display:block}
+
+/* ANA SAYFA */
+
+.hero{height:100vh;min-height:650px;display:flex;align-items:center;background:linear-gradient(90deg,#211b16b8,#211b1620),url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=90") center/cover}
+.hero-content{color:white;max-width:720px;padding-top:108px}
+.hero h1{font-size:clamp(48px,7vw,86px);line-height:1.08}
+.hero p{color:#eee7dd;max-width:500px;font-size:14px;line-height:1.9;margin:26px 0}
+.hero .label{color:#e0c7a4;letter-spacing:5px}
+.line{width:70px;height:1px;background:#c7a679}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:75px}
+.photo-frame{overflow:hidden;min-width:0}
+.photo-frame>img{height:100%;transition:transform .8s ease}
+.split>.photo-frame{height:500px}
+
+@media(hover:hover){
+  .photo-frame:hover>img{transform:scale(1.045)}
+}
+
+.white{background:var(--white)}
+.beige{background:var(--beige)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service{border:1px solid var(--border);padding:32px;background:var(--white);transition:background .4s,color .4s,border-color .4s,transform .4s}
+.service p{transition:color .4s}
+
+@media(hover:hover){
+  .service:hover{transform:translateY(-7px);background:var(--brown);color:#fffdf9;border-color:var(--gold)}
+  .service:hover p{color:#e5ddd2}
+}
+
+.service i{display:block;font-style:normal;color:var(--gold);font-size:30px;margin-bottom:20px}
+.service p,.material p,.process p{font-size:13px;line-height:1.8;color:var(--muted);margin-top:12px}
+.material .photo-frame{height:275px;margin-bottom:20px}
+.processgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
+.process{border-top:1px solid var(--gold);padding-top:25px}
+.process span{display:block;margin-bottom:17px;color:var(--gold);font:27px "Playfair Display",serif}
+
+/* TASARIM STÜDYOSU */
+
+.studio{background:var(--beige)}
+.studio-intro{text-align:center;max-width:760px;margin:auto}
+.studio-intro .btn{margin-top:28px}
+.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:720px;margin:35px auto 0}
+.examples .photo-frame{height:155px}
+.studio-panel{background:var(--white);border:1px solid var(--border);padding:22px;margin-top:45px;max-width:1450px;margin-inline:auto}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 13px}
+.tabs button,.toolbtn{border:1px solid var(--border);background:var(--cream);color:var(--dark);padding:10px 13px;font-size:12px}
+.tabs button.active,.toolbtn.active{background:var(--brown);border-color:var(--gold);color:#fffdf9}
+.studio-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:20px;align-items:start}
+.canvas-frame{border:1px solid var(--border);overflow:hidden;background:#e9e0d3}
+canvas{display:block;width:100%;height:auto;touch-action:none}
+.hint{font-size:12px;line-height:1.7;color:var(--muted);margin:10px 0}
+.toolbar,.editor,.quiz{border:1px solid var(--border);padding:16px;background:var(--white)}
+.toolbar{margin-top:12px}
+.toolbar label{display:block;font-size:12px;margin-bottom:9px}
+.toolbar input[type=range]{width:100%;accent-color:var(--gold)}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.editor h3{margin-bottom:8px}
+.editor p{font-size:12px;color:var(--muted);line-height:1.7}
+.steps{display:flex;align-items:center;gap:6px;margin:18px 0}
+.steps button{flex:1;border:0;background:var(--cream);color:var(--muted);padding:10px 4px;font-size:11px;border-bottom:2px solid var(--border)}
+.steps button.active{border-color:var(--gold);background:var(--beige);color:var(--dark);font-weight:600}
+.choicegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:13px 0}
+.choicegrid button,.catalog button{border:1px solid var(--border);background:var(--cream);color:var(--dark);text-align:left;padding:12px 9px;font-size:12px;display:flex;align-items:center;gap:8px}
+.choicegrid button:hover,.catalog button:hover,.swatch:hover{border-color:var(--gold)}
+.choicegrid button.active{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.dot{display:inline-block;width:19px;height:19px;flex-shrink:0;border:1px solid #0001}
+input,select{display:block;min-width:0;max-width:100%;padding:10px;background:var(--white);color:var(--dark);border:1px solid var(--border)}
+.searchline{display:flex;margin:10px 0;gap:5px}
+.searchline input{width:100%;flex:1}
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:315px;overflow:auto}
+.swatch{border:1px solid var(--border);background:var(--white);color:var(--dark);padding:4px;text-align:left;font-size:10px;min-width:0;overflow-wrap:anywhere}
+.swatch canvas{height:48px}
+.swatch span{display:block;padding-top:5px}
+.swatch small{color:var(--muted);font-size:9px}
+.summary{padding:10px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted)}
+.custom{margin-top:15px;border-top:1px solid var(--border);padding-top:12px}
+.custom summary{cursor:pointer;font-size:12px}
+.customrow{display:flex;gap:8px;margin:10px 0}
+.customrow input[type=color]{width:44px;height:39px;padding:3px;flex-shrink:0}
+.customrow input[type=text]{width:100%;flex:1}
+.status{color:var(--muted);font-size:11px;min-height:16px;margin-top:10px}
+.catalog{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-height:260px;overflow:auto;margin:10px 0}
+.catalog button{justify-content:space-between}
+.catalog button b{font-size:20px;font-weight:400;color:var(--gold)}
+.catalog button:disabled{opacity:.45}
+.selected-item{margin:5px 0 12px;min-height:29px;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+.selected-item.has-selection{color:var(--dark)}
+.selected-item.has-selection:before{content:"";height:12px;width:12px;border:1px solid var(--gold);background:var(--beige);flex-shrink:0}
+.layout-actions button:disabled{opacity:.4;cursor:default}
+.layout-actions{display:flex;gap:6px;flex-wrap:wrap}
+.layout-actions button{flex:1;min-width:45px}
+.quiz{margin-top:26px;padding:24px}
+.quiz h3{font-size:28px}
+.questions{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.questions label{font-size:12px;display:block;margin-bottom:8px}
+.questions select{width:100%;font-size:12px}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:15px 0}
+.palette button{background:var(--cream);color:var(--dark);border:1px solid var(--border);padding:5px;text-align:left;font-size:11px}
+.palette span{display:block;height:58px;margin-bottom:6px}
+.quiz-result{border-top:1px solid var(--border);padding-top:20px;margin-top:22px}
+.signature-card{max-width:1000px;margin:30px auto 0;padding:24px;border:1px solid var(--border);background:var(--white);display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+.signature-colors{display:flex;height:70px;overflow:hidden;border:1px solid var(--border)}
+.signature-colors div{flex:1}
+
+/* ÖNCE VE SONRA - MEKÂN DÖNÜŞÜMLERİ */
+
+.transformation{background:var(--cream)}
+
+.transform-carousel{
+  position:relative;
+  max-width:1260px;
+  margin:auto;
+}
+
+.transform-nav{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+.transform-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:84px;
+  border:0;
+  background:transparent;
+  color:var(--dark);
+  pointer-events:auto;
+  transition:color .25s,opacity .25s;
+}
+
+.transform-arrow:hover{
+  color:var(--gold);
+}
+
+.transform-arrow:before{
+  content:"";
+  width:28px;
+  height:28px;
+  border-top:1.5px solid currentColor;
+  border-right:1.5px solid currentColor;
+  transform:rotate(45deg);
+  margin-left:-9px;
+}
+
+.transform-arrow.prev{
+  left:-65px;
+}
+
+.transform-arrow.prev:before{
+  transform:rotate(225deg);
+  margin-left:9px;
+}
+
+.transform-arrow.next{
+  right:-65px;
+}
+
+.transform-card{
+  max-width:1260px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);
+  align-items:center;
+  gap:42px;
+  background:var(--white);
+  border:1px solid var(--border);
+  padding:32px;
+}
+
+.transform-copy h2{
+  font-size:clamp(30px,3.3vw,46px);
+}
+
+.transform-copy .btn{
+  margin-top:24px;
+}
+
+.transform-note{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.7;
+  margin-top:18px;
+}
+
+.transform-display{
+  min-width:0;
+}
+
+.transform-stage{
+  --cut:100%;
+  --transform-image:url("donusum.jpg");
+  position:relative;
+  aspect-ratio:2/1;
+  overflow:hidden;
+  background:#d6c8b3;
+  border:1px solid var(--border);
+  touch-action:pan-y;
+  isolation:isolate;
+}
+
+.transform-stage .before,
+.transform-stage .after{
+  position:absolute;
+  inset:0;
+  background-image:var(--transform-image);
+  background-repeat:no-repeat;
+  background-size:100% 200%;
+  pointer-events:none;
+}
+
+.transform-stage .before{
+  background-position:center top;
+}
+
+.transform-stage .after{
+  background-position:center bottom;
+  clip-path:inset(0 0 0 var(--cut));
+}
+
+.transform-stage:after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:clamp(0px,var(--cut),calc(100% - 2px));
+  width:2px;
+  background:#d8b577;
+  box-shadow:0 0 14px #e9c88d;
+  pointer-events:none;
+  z-index:1;
+}
+
+.transform-divider{
+  position:absolute;
+  z-index:2;
+  top:0;
+  bottom:0;
+  left:clamp(20px,var(--cut),calc(100% - 20px));
+  transform:translateX(-50%);
+  width:40px;
+  cursor:ew-resize;
+  touch-action:none;
+  outline:none;
+  user-select:none;
+}
+
+.transform-divider:after{
+  content:"↔";
+  display:grid;
+  place-items:center;
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:#fffdf9;
+  color:#514438;
+  border:1px solid #a68b65;
+  transform:translate(-50%,-50%);
+  font-size:17px;
+  box-shadow:0 2px 9px #0003;
+}
+
+.transform-divider:hover:after,
+.transform-divider:focus-visible:after{
+  background:#e6d4b6;
+  outline:2px solid #a68b65;
+  outline-offset:2px;
+}
+
+.transform-stage[data-stage=before] .transform-tags span:last-child,
+.transform-stage[data-stage=after] .transform-tags span:first-child{
+  visibility:hidden;
+}
+
+.transform-tags{
+  display:flex;
+  position:absolute;
+  top:12px;
+  left:12px;
+  right:12px;
+  justify-content:space-between;
+  pointer-events:none;
+}
+
+.transform-tags span{
+  background:#28231ebd;
+  color:#fffdf9;
+  padding:6px 10px;
+  font-size:10px;
+  letter-spacing:.5px;
+}
+
+/* GALERİ VE EKİP */
+
+.gallerygrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gallerygrid .photo-frame{height:350px}
+.teamgrid{display:grid;grid-template-columns:1fr 1fr;gap:65px;max-width:900px;margin:auto}
+.team{text-align:center}
+.team .photo-frame{height:410px;margin-bottom:24px}
+.team img{object-position:center 30%}
+.team h3{font-size:27px}
+.role{color:var(--gold);font-size:11px;letter-spacing:2px;margin-top:10px}
+.bio{padding-top:20px;margin-top:25px;border-top:1px solid var(--gold);text-align:left;font-size:14px;line-height:1.9;color:var(--muted)}
+.bio h4{font-size:11px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-weight:500;margin-bottom:10px}
+.faq{max-width:850px;margin:auto}
+.faq details{border-bottom:1px solid var(--border);padding:24px 0}
+.faq summary{font:19px "Playfair Display",serif;cursor:pointer}
+.faq p{font-size:13px;line-height:1.9;color:var(--muted);margin-top:15px}
+
+/* İLETİŞİM */
+
+.contact{background:#514438;color:#fffdf9;padding:100px 9%}
+.contact .label{color:#d0b28a}
+.contact-intro{max-width:800px;margin:0 auto 65px;text-align:center}
+.contact-intro p{color:#e0d7cc;font-size:14px;line-height:2;margin:25px auto;max-width:650px}
+.contact-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;max-width:1450px;margin:auto}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:24px;align-items:stretch}
+.contact-card{border:1px solid #d0b28a59;padding:35px 25px;background:#ffffff06}
+.contact-number{color:#d0b28a;font:27px "Playfair Display",serif;margin-bottom:20px}
+.contact-card h3{font-size:25px;margin-bottom:18px}
+.contact-card p{color:#e0d7cc;font-size:13px;line-height:1.9;margin-bottom:20px}
+.contact-person{padding:17px 0;border-bottom:1px solid #ffffff21}
+.contact-person strong{display:block;font-weight:500;font-size:13px;margin-bottom:8px}
+.contact-person a,.email-address,.instagram-name{color:#e4caa7;font-size:14px}
+.contact-person a:hover,.email-address:hover{color:white}
+.contact-button{display:inline-block;border:1px solid #bba487;padding:13px 18px;font-size:11px;letter-spacing:1px;margin-top:10px;transition:.3s}
+.contact-button:hover{background:#f6f2eb;color:#514438}
+.email-address{display:block;padding:20px 0;margin-bottom:15px;border-top:1px solid #ffffff21;border-bottom:1px solid #ffffff21;overflow-wrap:anywhere;font-weight:500}
+.instagram-card{text-align:center}
+.qr-frame{background:white;width:170px;height:170px;padding:10px;margin:20px auto;border-radius:4px}
+.qr-frame img{height:100%;object-fit:contain}
+.instagram-name{display:block;margin:15px 0;font-weight:500}
+.contact-card .contact-note{margin:22px 0 0;padding-top:20px;border-top:1px solid #ffffff21}
+.contact-note h4{font:500 12px "DM Sans",sans-serif;color:#e4caa7;letter-spacing:.3px;margin:0 0 10px}
+.contact-note p{margin:0}
+.contact-note ul{padding-left:17px;color:#e0d7cc;font-size:13px;line-height:1.9;margin:0 0 12px}
+.contact-note li+li{margin-top:6px}
+.contact-feature{border:1px solid #d0b28a59;background:#ffffff06;min-width:0}
+.contact-feature>.photo-frame{height:clamp(320px,45vh,490px)}
+.contact-feature-copy{padding:30px 28px}
+.contact-feature-copy h3{font-size:clamp(27px,3vw,40px);line-height:1.2;margin-bottom:18px}
+.contact-feature-copy p{font-size:14px;line-height:1.9;color:#e0d7cc;margin-bottom:18px}
+.contact-feature-links{display:flex;gap:10px;flex-wrap:wrap}
+.contact-bottom{text-align:center;border-top:1px solid #ffffff26;padding-top:30px;margin-top:55px;font-size:13px;line-height:1.9;color:#e0d7cc}
+footer{background:#211d19;color:#d8cfc3;text-align:center;padding:27px;font-size:11px;letter-spacing:1px}
+
+/* MOBİL UYUM */
+
+@media(min-width:851px) and (min-height:780px){
+  .contact-feature{position:sticky;top:132px}
+}
+
+@media(max-width:1100px){
+  .navlinks{gap:12px}
+  .navbar{padding:0 3%;gap:10px}
+  .navlinks a{font-size:9px}
+}
+
+@media(max-width:850px){
+  section,.contact{padding:65px 5%}
+  .navbar{min-height:0;padding:15px 5%;flex-wrap:wrap}
+  .navlinks{order:3;width:100%;justify-content:space-between;overflow:auto;padding:6px 0}
+  .split,.studio-grid,.questions,.signature-card{grid-template-columns:1fr}
+  .split>.photo-frame{height:380px}
+  .three,.processgrid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr;gap:16px}
+  .contact-layout{grid-template-columns:1fr;gap:22px}
+  .contact-feature>.photo-frame{height:330px}
+  .transform-card{grid-template-columns:1fr;gap:25px;padding:22px}
+  .transform-copy{text-align:center}
+  .transform-stage{aspect-ratio:2/1}
+  .transform-nav{position:static;display:flex;justify-content:center;gap:28px;margin-top:12px}
+  .transform-arrow{position:static;transform:none;height:42px;width:56px}
+  .transform-arrow:before{width:17px;height:17px}
+}
+
+@media(max-width:520px){
+  html{scroll-padding-top:135px}
+  .brand b{font-size:23px}
+  .brand img{width:38px;height:38px}
+  .brand small{letter-spacing:1px}
+  .three,.gallerygrid,.teamgrid{grid-template-columns:1fr}
+  .studio-panel{padding:10px}
+  .examples .photo-frame{height:90px}
+  .team .photo-frame{height:380px}
+  .gallerygrid .photo-frame{height:260px}
+  .palette{grid-template-columns:repeat(3,1fr)}
+  .splash p{letter-spacing:2px}
+  .transform-card{padding:15px;gap:20px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .splash{display:none}
+  .photo-frame>img,.service,.service p{transition:none}
+  .photo-frame:hover>img,.service:hover{transform:none}
 }
-
-@media(max-width: 560px) {
-
-  .navbar {
-    min-height: 78px;
-    padding: 0 6%;
-  }
-
-  .brand img {
-    width: 43px;
-    height: 58px;
-  }
-
-  .logo {
-    font-size: 25px;
-  }
-
-  .brand-subtitle {
-    font-size: 7px;
-    letter-spacing: 2px;
-  }
-
-  .hero {
-    min-height: 650px;
-    height: 90vh;
-    padding: 0 7%;
-  }
-
-  .hero-small {
-    font-size: 9px;
-    letter-spacing: 3px;
-  }
-
-  .services-grid,
-  .material-grid,
-  .gallery-grid,
-  .team-grid,
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .process-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-  }
-
-  .about-image,
-  .approach-image,
-  .visualization-image {
-    height: 370px;
-  }
-
-  .gallery-item {
-    height: 290px;
-  }
-
-  .team-card img {
-    height: 390px;
-  }
-
-  .contact {
-    padding: 75px 7%;
-  }
-
-  .instagram-card {
-    grid-column: auto;
-  }
-
-  .contact-card {
-    padding: 30px 25px;
-  }
-
-}
-
 </style>
 </head>
 
 <body>
 
+<div class="splash" aria-hidden="true">
+  <img src="sofart1.png" alt="">
+  <h1>SofA<span>²</span>rt</h1>
+  <div class="line"></div>
+  <p lang="en">ARCHITECTURE & INTERIOR DESIGN</p>
+</div>
+
 <header>
+<nav class="navbar">
 
-  <nav class="navbar">
+  <a href="#anasayfa" class="brand">
+    <img src="sofart1.png" alt="SofA²rt">
+    <div>
+      <b>SofA<span>²</span>rt</b>
+      <small data-t="MİMARLIK OFİSİ|ARCHITECTURE STUDIO"></small>
+    </div>
+  </a>
 
-    <a href="#anasayfa" class="brand">
+  <ul class="navlinks">
+    <li><a href="#hakkimizda" data-t="HAKKIMIZDA|ABOUT"></a></li>
+    <li><a href="#hizmetler" data-t="HİZMETLER|SERVICES"></a></li>
+    <li><a href="#studyo" data-t="TASARIM STÜDYOSU|DESIGN STUDIO"></a></li>
+    <li><a href="#projeler" data-t="PROJELER|PROJECTS"></a></li>
+    <li><a href="#ekip" data-t="EKİBİMİZ|TEAM"></a></li>
+    <li><a href="#iletisim" data-t="İLETİŞİM|CONTACT"></a></li>
+  </ul>
 
-      <img src="sofart1.png" alt="SofArt mimarlık logosu">
+  <div class="navctl">
+    <button id="theme" type="button" aria-label="Karanlık moda geç">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 15.6A8.5 8.5 0 1 1 9.2 4.1a7.1 7.1 0 0 0 10.8 11.5Z"/>
+      </svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/>
+      </svg>
+    </button>
+    <button id="tr">TR</button>
+    <span>/</span>
+    <button id="en">EN</button>
+  </div>
 
-      <div>
-        <div class="logo">SofA<span>²</span>rt</div>
-        <div class="brand-subtitle">MİMARLIK OFİSİ</div>
-      </div>
-
-    </a>
-
-    <button class="menu-button" id="menuButton" aria-label="Menüyü aç" aria-expanded="false">☰</button>
-
-    <ul class="nav-links" id="navLinks">
-
-      <li><a href="#hakkimizda">HAKKIMIZDA</a></li>
-      <li><a href="#hizmetler">HİZMETLER</a></li>
-      <li><a href="#projeler">PROJELER</a></li>
-      <li><a href="#ekip">EKİBİMİZ</a></li>
-      <li><a href="#iletisim">İLETİŞİM</a></li>
-
-    </ul>
-
-  </nav>
-
+</nav>
 </header>
 
 <main>
-
-<!-- HERO -->
 
 <section class="hero" id="anasayfa">
 
   <div class="hero-content">
 
-    <div class="hero-small">
-      Architecture & Interior Design
-    </div>
+    <div class="label" lang="en">ARCHITECTURE & INTERIOR DESIGN</div>
 
-    <h1>
-      Yaşam alanlarına<br>
-      değer katan<br>
-      tasarımlar.
-    </h1>
+    <h1 data-t="Yaşam alanlarına değer katan tasarımlar.|Designs that enrich your living spaces."></h1>
 
-    <p>
-      SofA²rt olarak mimariyi estetik, işlevsellik ve
-      zamansız tasarım anlayışıyla buluşturuyoruz.
-    </p>
+    <p data-t="SofA²rt olarak mimariyi estetik, işlevsellik ve zamansız tasarım anlayışıyla buluşturuyoruz.|At SofA²rt, we bring aesthetics, functionality and timeless design together."></p>
 
-    <div class="hero-line"></div>
-
-    <a href="#hakkimizda" class="hero-button">
-      BİZİ KEŞFEDİN
-    </a>
+    <div class="line"></div>
 
   </div>
 
 </section>
 
-<!-- ABOUT -->
+<section class="split" id="hakkimizda">
 
-<section class="about" id="hakkimizda">
-
-  <div class="about-image">
-
-    <img
-      src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=90"
-      alt="Modern ve zarif iç mimari tasarım">
-
+  <div class="photo-frame">
+    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=90" alt="Modern iç mimari">
   </div>
 
-  <div class="about-text">
-
-    <div class="section-label">SofA²rt Hakkında</div>
-
-    <h2 class="section-title">
-      Estetik ve işlevselliğin dengesi.
-    </h2>
-
-    <p>
-      SofA²rt, mimari ve iç mimarlık alanlarında özgün,
-      işlevsel ve estetik mekânlar oluşturma hedefiyle
-      çalışmalarını sürdürmektedir.
-    </p>
-
-    <p>
-      Her projeyi kendi ihtiyaçları, karakteri ve
-      hikâyesi doğrultusunda ele alıyor; detaylara
-      önem veren bütüncül bir tasarım yaklaşımı benimsiyoruz.
-    </p>
-
-    <p>
-      Sude Gökçöl Demircan ve Kadir Haşim Demircan,
-      İstanbul Kültür Üniversitesi mezunu olarak
-      mimari ve iç mekân tasarımı alanlarında
-      çalışmalarını sürdürmektedir.
-    </p>
-
-    <div class="about-signature">SofA²rt Studio</div>
-
+  <div>
+    <div class="label" data-t="SofA²rt Hakkında|About SofA²rt"></div>
+    <h2 data-t="Estetik ve işlevselliğin dengesi.|A balance of aesthetics and functionality."></h2>
+    <p class="description" data-t="SofA²rt, mimari ve iç mimarlık alanlarında özgün, işlevsel ve estetik mekânlar oluşturma hedefiyle çalışmalarını sürdürmektedir.|SofA²rt aims to create original, functional and beautiful architectural and interior spaces."></p>
+    <p class="description" data-t="Her projeyi kendi ihtiyaçları, karakteri ve hikâyesi doğrultusunda ele alıyor; detaylara önem veren bütüncül bir tasarım yaklaşımı benimsiyoruz.|We approach each project through its needs, character and story, with a holistic focus on detail."></p>
+    <p class="description" data-t="İstanbul Kültür Üniversitesi mezunu Sude Gökçöl Demircan ve Kadir Haşim Demircan, mimari ve iç mekân tasarımı alanlarında çalışmalarını sürdürmektedir.|Sude Gökçöl Demircan and Kadir Haşim Demircan, graduates of Istanbul Kültür University, work in architecture and interior design."></p>
   </div>
 
 </section>
 
-<!-- SERVICES -->
+<section class="white" id="hizmetler">
 
-<section class="services" id="hizmetler">
-
-  <div class="section-heading">
-
-    <div class="section-label">Neler Yapıyoruz?</div>
-
-    <h2 class="section-title">Hizmetlerimiz</h2>
-
-    <p class="section-description">
-      Fikir aşamasından uygulamaya kadar mekânın
-      her aşamasında tasarım odaklı çözümler sunuyoruz.
-    </p>
-
+  <div class="heading">
+    <div class="label" data-t="Neler Yapıyoruz?|What We Do"></div>
+    <h2 data-t="Hizmetlerimiz|Our Services"></h2>
+    <p class="description" data-t="Fikir aşamasından uygulamaya kadar tasarım odaklı çözümler sunuyoruz.|Design-led solutions from the first idea to implementation."></p>
   </div>
 
-  <div class="services-grid">
+  <div class="three" id="services"></div>
 
-    <div class="service-card">
-      <div class="symbol">⌂</div>
-      <h3>Mimari Proje</h3>
-      <p>
-        İhtiyaçlara ve mekânın karakterine uygun
-        mimari tasarım çözümleri.
-      </p>
-    </div>
+</section>
 
-    <div class="service-card">
-      <div class="symbol">◇</div>
-      <h3>İç Mimarlık</h3>
-      <p>
-        Estetik, konfor ve işlevselliği bir araya
-        getiren iç mekân tasarımları.
-      </p>
-    </div>
+<section class="split">
 
-    <div class="service-card">
-      <div class="symbol">⌂</div>
-      <h3>Villa Tasarımı</h3>
-      <p>
-        Yaşam alışkanlıklarına uygun, özgün
-        ve bütüncül villa tasarımları.
-      </p>
-    </div>
+  <div>
+    <div class="label" data-t="Tasarım Felsefemiz|Design Philosophy"></div>
+    <h2 data-t="Sade çizgiler, güçlü karakter.|Simple lines, strong character."></h2>
+    <p class="description" data-t="Tasarım yaklaşımımızın merkezinde zamansızlık, sadelik ve mekânsal bütünlük yer alır. Her detayın bir amaca hizmet etmesini önemseriz.|Timelessness, simplicity and spatial harmony guide our approach. Every detail serves a purpose."></p>
+    <p class="description" data-t="Doğal dokular, dengeli renk paletleri, ışık ve malzeme birlikteliğiyle kullanıcıya özel mekânlar tasarlıyoruz.|We design individual spaces through natural textures, balanced colors, light and materials."></p>
+  </div>
 
-    <div class="service-card">
-      <div class="symbol">◈</div>
-      <h3>3D Görselleştirme</h3>
-      <p>
-        Tasarım fikirlerini gerçekçi üç boyutlu
-        görsellerle ifade etme.
-      </p>
-    </div>
-
-    <div class="service-card">
-      <div class="symbol">⌁</div>
-      <h3>Uygulama</h3>
-      <p>
-        Tasarım kararlarının mekâna doğru şekilde
-        aktarılması için uygulama desteği.
-      </p>
-    </div>
-
-    <div class="service-card">
-      <div class="symbol">✧</div>
-      <h3>Danışmanlık</h3>
-      <p>
-        Mekân, malzeme ve tasarım kararlarında
-        profesyonel danışmanlık.
-      </p>
-    </div>
-
+  <div class="photo-frame">
+    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=90" alt="İç mimari tasarım">
   </div>
 
 </section>
 
-<!-- DESIGN APPROACH -->
+<section class="beige">
 
-<section class="approach">
-
-  <div class="approach-text">
-
-    <div class="section-label">Tasarım Felsefemiz</div>
-
-    <h2 class="section-title">
-      Sade çizgiler,<br>
-      güçlü karakter.
-    </h2>
-
-    <p>
-      Tasarım yaklaşımımızın merkezinde zamansızlık,
-      sadelik ve mekânsal bütünlük yer alır.
-      Her detayın bir amaca hizmet etmesini önemseriz.
-    </p>
-
-    <p>
-      Doğal dokular, dengeli renk paletleri,
-      ışık ve malzeme birlikteliğiyle
-      kullanıcıya özel mekânlar tasarlamayı hedefleriz.
-    </p>
-
+  <div class="heading">
+    <div class="label" data-t="Doğal Dokular|Natural Textures"></div>
+    <h2 data-t="Malzeme ve Renk Dünyamız|Materials and Colors"></h2>
   </div>
 
-  <!-- YENİ FOTOĞRAF -->
+  <div class="three" id="materialsIntro"></div>
 
-  <div class="approach-image">
+</section>
 
-    <img
-      src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=90"
-      alt="Modern ve doğal tonlarda mimari tasarım">
+<section class="white">
 
+  <div class="heading">
+    <div class="label" data-t="Birlikte Nasıl İlerliyoruz?|How We Work"></div>
+    <h2 data-t="Proje Sürecimiz|Our Process"></h2>
+  </div>
+
+  <div class="processgrid" id="process"></div>
+
+</section>
+
+<section class="split">
+
+  <div class="photo-frame">
+    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85" alt="Mimari görselleştirme">
+  </div>
+
+  <div>
+    <div class="label" data-t="Hayalden Gerçeğe|From Idea to Reality"></div>
+    <h2 data-t="3D Görselleştirme|3D Visualization"></h2>
+    <p class="description" data-t="Üç boyutlu görselleştirme çalışmalarıyla mekânın atmosferini, malzeme ilişkilerini ve tasarım bütünlüğünü uygulama öncesinde değerlendirebilirsiniz.|Explore the atmosphere, materials and design of your space before implementation with three-dimensional visualization."></p>
   </div>
 
 </section>
 
-<!-- MATERIALS -->
+<!-- TASARIM STÜDYOSU -->
 
-<section class="materials">
+<section class="studio" id="studyo">
 
-  <div class="section-heading">
+<div class="studio-intro">
 
-    <div class="section-label">Doğal Dokular</div>
+  <div class="label">SofA²rt Design Studio</div>
 
-    <h2 class="section-title">
-      Malzeme ve Renk Dünyamız
-    </h2>
+  <h2 data-t="Hayalinizdeki mekânı keşfedin.|Explore your ideal space."></h2>
 
-    <p class="section-description">
-      Malzemelerin dokusu ve renklerin uyumuyla
-      mekânlara karakter kazandırıyoruz.
-    </p>
+  <p class="description" data-t="Renkleri ve malzemeleri değiştirin, kendi mobilyalarınızı seçin, yerleşimi oluşturun ve mekânınızı 360° inceleyin.|Choose colors, materials and furniture, create your layout and explore the space in 360 degrees."></p>
+
+  <div class="examples" id="examples"></div>
+
+  <button class="btn" id="openStudio" data-t="Tasarım stüdyosunu aç|Open design studio"></button>
+
+</div>
+
+<div class="studio-panel" id="studioPanel" hidden>
+
+  <div class="tabs" id="roomTabs"></div>
+
+  <div class="tabs" id="modeTabs">
+    <button data-mode="normal" data-t="Normal Görünüm|Standard View"></button>
+    <button data-mode="orbit">360° <span data-t="Görünüm|View"></span></button>
+    <button data-mode="layout" data-t="Mobilya Yerleşimi|Furniture Layout"></button>
+  </div>
+
+  <div class="studio-grid">
+
+    <div>
+
+      <div class="canvas-frame">
+        <canvas width="1000" height="620" id="view" tabindex="0" aria-label="Mekân tasarım önizlemesi / Room design preview"></canvas>
+      </div>
+
+      <p class="hint" id="hint"></p>
+
+      <div class="toolbar" id="orbitTools" hidden>
+        <label><span data-t="Döndürme açısı|Rotation angle"></span>: <span id="angleValue">35°</span></label>
+        <input id="angle" type="range" min="0" max="359" value="35">
+      </div>
+
+      <div class="toolbar" id="layoutTools" hidden>
+
+        <label data-t="Bir mobilyayı seçmek için doğrudan üzerine tıklayın.|Click directly on furniture to select it."></label>
+
+        <div class="selected-item" id="selectedName" aria-live="polite"></div>
+
+        <div class="layout-actions">
+          <button class="toolbtn" data-move="-1,0">←</button>
+          <button class="toolbtn" data-move="0,-1">↑</button>
+          <button class="toolbtn" data-move="0,1">↓</button>
+          <button class="toolbtn" data-move="1,0">→</button>
+          <button class="toolbtn" id="turnLeft">↶ 45°</button>
+          <button class="toolbtn" id="turnRight">↷ 45°</button>
+          <button class="toolbtn" id="duplicate" data-t="Çoğalt|Duplicate"></button>
+          <button class="toolbtn" id="remove" data-t="Kaldır|Remove"></button>
+        </div>
+
+        <div class="actions">
+          <button class="btn outline" id="resetLayout" data-t="Yerleşimi sıfırla|Reset layout"></button>
+          <button class="btn outline" id="preview360">360°</button>
+        </div>
+
+      </div>
+
+      <div class="toolbar">
+
+        <label data-t="Aydınlatma Simülasyonu|Lighting Simulation"></label>
+
+        <div class="tabs" id="lightTabs">
+          <button data-light="day" data-t="☀ Gün Işığı|☀ Daylight"></button>
+          <button data-light="warm" data-t="Sıcak Işık|Warm Lighting"></button>
+          <button data-light="night" data-t="☾ Akşam|☾ Evening"></button>
+        </div>
+
+      </div>
+
+      <div class="actions">
+        <button class="btn outline" id="saveImage" data-t="Görseli indir|Download image"></button>
+        <button class="btn outline" id="saveMaterials" data-t="Malzeme listesi|Material list"></button>
+        <button class="btn outline" id="resetRoom" data-t="Mekânı sıfırla|Reset room"></button>
+      </div>
+
+    </div>
+
+    <aside class="editor">
+
+      <div class="tabs">
+        <button id="editMaterials" data-t="Renk ve Malzeme|Color & Material"></button>
+        <button id="editFurniture" data-t="+ Mobilya Ekle|+ Add Furniture"></button>
+      </div>
+
+      <div id="materialPanel">
+
+        <h3 data-t="Malzeme düzenleyici|Material editor"></h3>
+
+        <div class="steps">
+          <button data-step="1" data-t="1. Yüzey|1. Surface"></button>
+          <button data-step="2" data-t="2. Malzeme|2. Material"></button>
+          <button data-step="3" data-t="3. Renk|3. Color"></button>
+        </div>
+
+        <div class="summary" id="selectionSummary"></div>
+
+        <div id="step1">
+          <p data-t="Değiştirmek istediğiniz yüzeyi seçin.|Choose a surface to change."></p>
+          <div class="choicegrid" id="surfaces"></div>
+        </div>
+
+        <div id="step2" hidden>
+          <p data-t="İstediğiniz malzeme türünü seçin.|Choose a type of material."></p>
+          <div class="choicegrid" id="categories"></div>
+          <button class="btn outline" data-step="1" data-t="← Geri|← Back"></button>
+        </div>
+
+        <div id="step3" hidden>
+
+          <p data-t="Bir renk veya doku seçin. Değişiklik anında uygulanır.|Choose a color or texture. Changes apply instantly."></p>
+
+          <div class="searchline">
+            <input id="search" aria-label="Search">
+            <button class="toolbtn" id="clearSearch">×</button>
+          </div>
+
+          <div class="summary" id="count"></div>
+
+          <div class="swatches" id="swatches"></div>
+
+          <details class="custom">
+
+            <summary data-t="Özel renk kodu (HEX / RGB)|Custom color code (HEX / RGB)"></summary>
+
+            <div class="customrow">
+              <input type="color" id="color">
+              <input type="text" id="hex">
+            </div>
+
+            <button class="btn" id="applyColor" data-t="Rengi uygula|Apply color"></button>
+
+          </details>
+
+          <div class="actions">
+            <button class="btn outline" data-step="2" data-t="← Malzeme|← Material"></button>
+            <button class="btn outline" data-step="1" data-t="Başka yüzey|Another surface"></button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div id="furniturePanel" hidden>
+        <h3 data-t="Mobilya kataloğu|Furniture catalogue"></h3>
+        <p data-t="İstediğiniz eşyayı ekleyin. Planda sürükleyerek taşıyın ve döndürün.|Add an item, then drag and rotate it in the plan."></p>
+        <div class="catalog" id="catalog"></div>
+        <p class="hint" id="furnitureCount"></p>
+      </div>
+
+      <div class="status" id="status" aria-live="polite"></div>
+
+    </aside>
 
   </div>
 
-  <div class="material-grid">
+  <div class="quiz">
 
-    <div class="material-item">
+    <h3 data-t="Tarzınızı keşfedin.|Discover your style."></h3>
 
-      <img
-        src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85"
-        alt="Doğal taş ve mermer">
+    <p class="description" data-t="Üç kısa soruyu cevaplayın; sizin için bir tasarım tarzı ve renk paleti önerelim.|Answer three questions to discover a design style and color palette."></p>
 
-      <h3>Doğal Taş</h3>
-      <p>Doğallık ve zamansızlık.</p>
+    <form id="quizForm">
 
-    </div>
+      <div class="questions">
 
-    <div class="material-item">
+        <div>
+          <label for="q1" data-t="Mekânınız nasıl hissettirsin?|How should your space feel?"></label>
+          <select id="q1" required></select>
+        </div>
 
-      <img
-        src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85"
-        alt="Ahşap ve doğal malzemeler">
+        <div>
+          <label for="q2" data-t="Hangi malzemeleri seversiniz?|Which materials do you prefer?"></label>
+          <select id="q2" required></select>
+        </div>
 
-      <h3>Ahşap Dokular</h3>
-      <p>Sıcaklık ve sadelik.</p>
+        <div>
+          <label for="q3" data-t="Hangi renkler size daha yakın?|Which colors appeal to you?"></label>
+          <select id="q3" required></select>
+        </div>
 
-    </div>
+      </div>
 
-    <div class="material-item">
+      <button class="btn" data-t="Tarzımı öğren|Discover my style"></button>
 
-      <img
-        src="https://images.unsplash.com/photo-1615874694520-474822394e73?auto=format&fit=crop&w=900&q=85"
-        alt="Bej tonlarında iç mekân">
+    </form>
 
-      <h3>Nötr Tonlar</h3>
-      <p>Denge ve huzur.</p>
-
+    <div class="quiz-result" id="quizResult" hidden>
+      <h3 id="quizTitle"></h3>
+      <p class="description" id="quizDescription"></p>
+      <div id="palette" class="palette"></div>
+      <button class="btn" id="applyPalette" data-t="Paleti mekâna uygula|Apply palette to room"></button>
     </div>
 
   </div>
+
+  <p class="hint" data-t="Bu stüdyo temsili bir tasarım aracıdır; teknik çizim veya gerçekçi mimari render değildir.|This studio is a conceptual design tool, not a technical drawing or photorealistic rendering."></p>
+
+</div>
+
+<div class="signature-card">
+
+  <div>
+
+    <div class="label">SofA²rt Design Signature</div>
+
+    <h3 data-t="Tasarımınızın imzası.|Your design signature."></h3>
+
+    <p class="description" data-t="Seçtiğiniz malzemelerin renk uyumunu tek bir tasarım kartında görün ve saklayın.|See your selected materials together in a design card and keep it."></p>
+
+    <div class="actions">
+      <button class="btn outline" id="saveSignature" data-t="Tasarım kartımı indir|Download design card"></button>
+    </div>
+
+  </div>
+
+  <div>
+    <div class="signature-colors" id="signature"></div>
+    <p class="hint" id="signatureLabel"></p>
+  </div>
+
+</div>
 
 </section>
 
-<!-- PROCESS -->
+<!-- ÖNCE VE SONRA -->
 
-<section class="process">
+<section class="transformation" id="donusum">
 
-  <div class="section-heading">
+<div class="transform-carousel" aria-label="Mekân dönüşümleri / Room transformations">
 
-    <div class="section-label">
-      Birlikte Nasıl İlerliyoruz?
+  <div class="transform-card">
+
+    <div class="transform-copy">
+
+      <div class="label" id="transformRoomLabel" aria-live="polite">
+        Önce ve Sonra · Salon
+      </div>
+
+      <h2 data-t="Bir mekânın dönüşümü.|The transformation of a space."></h2>
+
+      <p class="description" data-t="Boş bir mekânın, doğal dokular ve özenle seçilmiş detaylarla nasıl değişebileceğini keşfedin.|Discover how natural textures and carefully chosen details can transform an empty space."></p>
+
+      <button class="btn" type="button" id="startTransform" data-t="Dönüşümü başlat|Start transformation"></button>
+
+      <p class="transform-note" data-t="Temsili konsept görselleridir. Görselin sağındaki çizgiyi sola sürükleyerek dönüşümü inceleyebilirsiniz.|Illustrative concept images. Drag the line on the right of the image to the left to explore the transformation."></p>
+
     </div>
 
-    <h2 class="section-title">Proje Sürecimiz</h2>
+    <div class="transform-display">
+
+      <div class="transform-stage" id="transformStage" data-stage="before" role="group">
+
+        <div class="before"></div>
+        <div class="after"></div>
+
+        <div class="transform-divider"
+             id="transformHandle"
+             role="slider"
+             tabindex="0"
+             aria-label="Mekânın dönüşüm oranı"
+             aria-orientation="horizontal"
+             aria-valuemin="0"
+             aria-valuemax="100"
+             aria-valuenow="0">
+        </div>
+
+        <div class="transform-tags">
+          <span data-t="Önce|Before"></span>
+          <span data-t="Sonra|After"></span>
+        </div>
+
+      </div>
+
+    </div>
 
   </div>
 
-  <div class="process-grid">
+  <div class="transform-nav">
 
-    <div class="process-item">
-      <span>01</span>
-      <h3>Tanışma</h3>
-      <p>
-        İhtiyaçları, beklentileri ve projenin
-        kapsamını birlikte değerlendiriyoruz.
-      </p>
-    </div>
+    <button type="button"
+            class="transform-arrow prev"
+            id="transformPrev"
+            aria-label="Önceki mekân"
+            title="Önceki mekân">
+    </button>
 
-    <div class="process-item">
-      <span>02</span>
-      <h3>Tasarım</h3>
-      <p>
-        Konsept, yerleşim ve tasarım
-        kararlarını geliştiriyoruz.
-      </p>
-    </div>
-
-    <div class="process-item">
-      <span>03</span>
-      <h3>Görselleştirme</h3>
-      <p>
-        Tasarımın mekânda nasıl görüneceğini
-        üç boyutlu çalışmalarla aktarıyoruz.
-      </p>
-    </div>
-
-    <div class="process-item">
-      <span>04</span>
-      <h3>Uygulama</h3>
-      <p>
-        Projenin uygulama aşamasına yönelik
-        çözümler ve destek sunuyoruz.
-      </p>
-    </div>
+    <button type="button"
+            class="transform-arrow next"
+            id="transformNext"
+            aria-label="Sonraki mekân"
+            title="Sonraki mekân">
+    </button>
 
   </div>
+
+</div>
 
 </section>
 
-<!-- 3D VISUALIZATION -->
+<!-- PROJELER -->
 
-<section class="visualization">
+<section class="white" id="projeler">
 
-  <div class="visualization-image">
-
-    <img
-      src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85"
-      alt="Mimari görselleştirme örneği">
-
+  <div class="heading">
+    <div class="label" data-t="Görsel Seçkimiz|Visual Collection"></div>
+    <h2 data-t="Mekânlardan İlham|Inspired by Spaces"></h2>
+    <p class="description" data-t="Mimari ve iç mekân tasarımına dair ilham veren örnek görseller.|Inspirational architecture and interior design examples."></p>
   </div>
 
-  <div class="visualization-text">
-
-    <div class="section-label">Hayalden Gerçeğe</div>
-
-    <h2 class="section-title">3D Görselleştirme</h2>
-
-    <p>
-      Tasarım kararlarını henüz uygulama başlamadan
-      önce mekânsal olarak değerlendirmek,
-      proje sürecinin önemli bir parçasıdır.
-    </p>
-
-    <p>
-      Üç boyutlu görselleştirme çalışmalarıyla
-      mekânın atmosferini, malzeme ilişkilerini
-      ve tasarım bütünlüğünü daha anlaşılır
-      hâle getirmeyi amaçlıyoruz.
-    </p>
-
-  </div>
+  <div class="gallerygrid" id="gallery"></div>
 
 </section>
 
-<!-- PROJECT GALLERY -->
-
-<section class="gallery" id="projeler">
-
-  <div class="section-heading">
-
-    <div class="section-label">Görsel Seçkimiz</div>
-
-    <h2 class="section-title">Mekânlardan İlham</h2>
-
-    <p class="section-description">
-      Mimari ve iç mekân tasarımına dair
-      ilham veren örnek görseller.
-    </p>
-
-  </div>
-
-  <div class="gallery-grid">
-
-    <div class="gallery-item">
-
-      <img
-        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"
-        alt="İç mekân örneği">
-
-      <div class="gallery-caption">Yaşam Alanları</div>
-
-    </div>
-
-    <div class="gallery-item">
-
-      <img
-        src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85"
-        alt="Modern iç mekân örneği">
-
-      <div class="gallery-caption">Modern Dokular</div>
-
-    </div>
-
-    <div class="gallery-item">
-
-      <img
-        src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85"
-        alt="Modern mimari örneği">
-
-      <div class="gallery-caption">Mimari Detaylar</div>
-
-    </div>
-
-    <div class="gallery-item">
-
-      <img
-        src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85"
-        alt="Zamansız ve doğal iç mekân tasarımı">
-
-      <div class="gallery-caption">Zamansız Tasarım</div>
-
-    </div>
-
-  </div>
-
-</section>
-
-<!-- TEAM -->
+<!-- EKİBİMİZ -->
 
 <section id="ekip">
 
-  <div class="section-heading">
-
-    <div class="section-label">SofA²rt Ekibi</div>
-
-    <h2 class="section-title">
-      Tasarımın Ardındaki İsimler
-    </h2>
-
+  <div class="heading">
+    <div class="label" data-t="SofA²rt Ekibi|SofA²rt Team"></div>
+    <h2 data-t="Tasarımın Ardındaki İsimler|The People Behind the Design"></h2>
   </div>
 
-  <div class="team-grid">
+  <div class="teamgrid">
 
-    <div class="team-card">
+    <article class="team">
 
-      <img src="sude.png" alt="Sude Gökçöl Demircan">
+      <div class="photo-frame">
+        <img src="sude.png" alt="Sude Gökçöl Demircan">
+      </div>
 
       <h3>Sude Gökçöl Demircan</h3>
 
-      <p>MİMAR & İÇ MİMAR</p>
+      <div class="role" data-t="MİMAR & İÇ MİMAR|ARCHITECT & INTERIOR ARCHITECT"></div>
 
-    </div>
+      <div class="bio">
 
-    <div class="team-card">
+        <h4 data-t="Hakkında|About"></h4>
 
-      <img src="kadir1.png" alt="Kadir Haşim Demircan">
+        <p data-t="Ben Sude Gökçöl Demircan. 22 Mayıs 2001 tarihinde İstanbul’da doğdum. İstanbul Kültür Üniversitesi mezunuyum. SofA²rt bünyesinde mimari ve iç mekân tasarımı alanında çalışmalarımı sürdürüyorum. Tasarım anlayışımda renklerin, ışığın ve malzemelerin birbiriyle uyumuna önem veriyorum. Estetik, konfor ve işlevselliği bir araya getirerek her yaşam alanının kendine özgü karakterini ortaya çıkarmayı hedefliyorum.|I am Sude Gökçöl Demircan. I was born on 22 May 2001 in Istanbul and graduated from Istanbul Kültür University. I work in architecture and interior design at SofA²rt. I value the harmony of colors, light and materials. By combining aesthetics, comfort and functionality, I aim to bring out the unique character of each living space."></p>
+
+      </div>
+
+    </article>
+
+    <article class="team">
+
+      <div class="photo-frame">
+        <img src="kadir1.png" alt="Kadir Haşim Demircan">
+      </div>
 
       <h3>Kadir Haşim Demircan</h3>
 
-      <p>MİMAR & İÇ MİMAR</p>
+      <div class="role" data-t="MİMAR & İÇ MİMAR|ARCHITECT & INTERIOR ARCHITECT"></div>
 
-    </div>
+      <div class="bio">
 
-  </div>
+        <h4 data-t="Hakkında|About"></h4>
 
-</section>
+        <p data-t="Ben Kadir Haşim Demircan. 14 Ocak 1999 tarihinde İstanbul’da doğdum. İstanbul Kültür Üniversitesi mezunuyum. SofA²rt bünyesinde mimari ve iç mimarlık alanında çalışmalarımı sürdürüyorum. Mesleki deneyimim boyunca villa, okul ve otomotiv sektörüne yönelik projelerde görev alarak şantiye ve uygulama süreçlerinde tecrübe edindim. Her projenin ihtiyaçlarını ve mekânla kurduğu ilişkiyi tasarım sürecinin merkezine alıyorum. Mekânsal bütünlüğü, işlevselliği ve detayların uyumunu önemseyerek kullanıcıların beklentilerine uygun, özgün ve zamansız çözümler geliştirmeyi amaçlıyorum.|I am Kadir Haşim Demircan. I was born on 14 January 1999 in Istanbul and graduated from Istanbul Kültür University. I work in architecture and interior design at SofA²rt. Throughout my professional career, I have gained construction site and implementation experience through villa, school and automotive sector projects. I put the needs and spatial relationships of each project at the heart of my design process. By focusing on coherence, functionality and detail, I aim to develop original and timeless solutions tailored to the users' expectations."></p>
 
-<!-- FAQ -->
+      </div>
 
-<section class="faq">
-
-  <div class="section-heading">
-
-    <div class="section-label">Merak Edilenler</div>
-
-    <h2 class="section-title">
-      Sıkça Sorulan Sorular
-    </h2>
-
-  </div>
-
-  <div class="faq-list">
-
-    <details class="faq-item">
-
-      <summary>Hangi alanlarda hizmet veriyorsunuz?</summary>
-
-      <p>
-        Mimari proje, iç mimarlık, villa tasarımı,
-        3D görselleştirme, uygulama ve danışmanlık
-        alanlarında hizmet sunuyoruz.
-      </p>
-
-    </details>
-
-    <details class="faq-item">
-
-      <summary>Proje süreci nasıl başlıyor?</summary>
-
-      <p>
-        İlk görüşmede ihtiyaçlarınızı ve beklentilerinizi
-        değerlendirerek projenin kapsamını birlikte belirliyoruz.
-      </p>
-
-    </details>
-
-    <details class="faq-item">
-
-      <summary>3D görselleştirme hizmetiniz var mı?</summary>
-
-      <p>
-        Evet. Tasarım fikirlerinin üç boyutlu
-        görsellerle ifade edilmesine yönelik çalışmalar sunuyoruz.
-      </p>
-
-    </details>
-
-    <details class="faq-item">
-
-      <summary>Nasıl iletişime geçebilirim?</summary>
-
-      <p>
-        Telefon, e-posta veya Instagram üzerinden
-        bizimle iletişime geçerek projeniz hakkında
-        bilgi paylaşabilirsiniz.
-      </p>
-
-    </details>
+    </article>
 
   </div>
 
 </section>
 
-<!-- CONTACT -->
+<section class="white">
+
+  <div class="heading">
+    <div class="label" data-t="Merak Edilenler|Frequently Asked"></div>
+    <h2 data-t="Sıkça Sorulan Sorular|Frequently Asked Questions"></h2>
+  </div>
+
+  <div class="faq" id="faq"></div>
+
+</section>
+
+<!-- İLETİŞİM -->
 
 <section class="contact" id="iletisim">
 
   <div class="contact-intro">
 
-    <div class="section-label">İletişime Geçin</div>
+    <div class="label" data-t="İletişime Geçin|Contact Us"></div>
 
-    <h2 class="section-title">
-      Hayalinizdeki mekânı<br>
-      birlikte tasarlayalım.
-    </h2>
+    <h2 data-t="Hayalinizdeki mekânı birlikte tasarlayalım.|Let's design your ideal space together."></h2>
 
-    <p>
-      Her proje yeni bir hikâyeyle başlar.
-      Yaşam alanınızı yeniden tasarlamak, mimari
-      projenizi geliştirmek veya tasarım fikirlerinizi
-      bizimle paylaşmak için iletişime geçebilirsiniz.
-    </p>
+    <p data-t="Her proje yeni bir hikâyeyle başlar. Yaşam alanınızı yeniden tasarlamak, mimari projenizi geliştirmek veya tasarım fikirlerinizi bizimle paylaşmak için iletişime geçebilirsiniz. İhtiyaçlarınızı, projenizin kapsamını ve tasarımdan beklentilerinizi birlikte değerlendirerek sürecin nasıl ilerleyebileceğini konuşalım.|Every project starts with a new story. Contact us to redesign your living space, develop an architectural project or share your ideas. Let's discuss your needs, project scope and design expectations, and explore how we can move forward."></p>
 
   </div>
 
-  <div class="contact-grid">
+  <div class="contact-layout">
 
-    <!-- PHONE -->
+    <div class="contact-grid">
 
-    <div class="contact-card">
+      <article class="contact-card">
 
-      <div class="contact-number">01</div>
+        <div class="contact-number">01</div>
 
-      <h3>Doğrudan İletişim</h3>
+        <h3 data-t="Doğrudan İletişim|Direct Contact"></h3>
 
-      <p>
-        Projeniz hakkında görüşmek ve hizmetlerimiz
-        hakkında bilgi almak için bize ulaşabilirsiniz.
-      </p>
+        <p data-t="Projenizi doğrudan konuşmak, sunduğumuz hizmetler hakkında bilgi almak veya tasarım süreciyle ilgili sorularınızı paylaşmak için telefonla bize ulaşabilirsiniz.|Call us to discuss your project, learn about our services or ask questions about the design process."></p>
 
-      <div class="contact-person">
+        <div class="contact-person">
+          <strong>Kadir Haşim Demircan</strong>
+          <a href="tel:+905365688757">+90 536 568 87 57</a>
+        </div>
 
-        <strong>Kadir Haşim Demircan</strong>
+        <div class="contact-person">
+          <strong>Sude Gökçöl Demircan</strong>
+          <a href="tel:+905368585993">+90 536 858 59 93</a>
+        </div>
 
-        <a href="tel:+905365688757">
-          +90 536 568 87 57
-        </a>
+        <div class="contact-note">
+          <h4 data-t="Telefon görüşmesinde|During your call"></h4>
+          <p data-t="Mekânınızın türünü, hangi hizmeti düşündüğünüzü ve projenin bulunduğu aşamayı paylaşabilirsiniz. İlk görüşmede aklınızdaki soruları birlikte ele alabiliriz.|You can share the type of space, the service you are considering and your project's current stage. We can discuss your questions during the first conversation."></p>
+        </div>
 
-      </div>
+      </article>
 
-      <div class="contact-person">
+      <article class="contact-card">
 
-        <strong>Sude Gökçöl Demircan</strong>
+        <div class="contact-number">02</div>
 
-        <a href="tel:+905368585993">
-          +90 536 858 59 93
-        </a>
+        <h3 data-t="E-posta|Email"></h3>
 
-      </div>
+        <p data-t="Mimari ve iç mimarlık projeleriniz, 3D görselleştirme, tasarım danışmanlığı ve iş birliği teklifleriniz için e-posta aracılığıyla bize ulaşabilirsiniz.|Contact us by email about architecture and interior design projects, 3D visualization, design consultancy and collaboration proposals."></p>
 
-    </div>
+        <a class="email-address" href="mailto:sofartmim@gmail.com">sofartmim@gmail.com</a>
 
-    <!-- EMAIL -->
+        <div class="contact-note">
 
-    <div class="contact-card">
+          <h4 data-t="E-postanıza neler ekleyebilirsiniz?|What can you include in your email?"></h4>
 
-      <div class="contact-number">02</div>
-
-      <h3>E-posta</h3>
-
-      <p>
-        Mimari proje talepleriniz, iş birliği
-        teklifleriniz ve hizmetlerimiz hakkında
-        detaylı bilgi almak için bize e-posta
-        gönderebilirsiniz.
-      </p>
-
-      <a
-        href="mailto:sofartmim@gmail.com"
-        class="email-address">
-
-        sofartmim@gmail.com
-
-      </a>
-
-      <p>
-        Projenize ilişkin fikirlerinizi, beklentilerinizi
-        ve varsa ilgili belgelerinizi bizimle paylaşabilirsiniz.
-      </p>
-
-      <a
-        href="mailto:sofartmim@gmail.com?subject=SofArt%20Proje%20Talebi"
-        class="contact-button">
-
-        E-POSTA GÖNDER ↗
-
-      </a>
-
-    </div>
-
-    <!-- INSTAGRAM -->
-
-    <div class="contact-card instagram-card">
-
-      <div class="contact-number">03</div>
-
-      <h3>Instagram</h3>
-
-      <p>
-        Tasarım dünyamızı keşfetmek ve
-        paylaşımlarımızı takip etmek için
-        Instagram hesabımızı ziyaret edin.
-      </p>
-
-      <a
-        href="https://www.instagram.com/sofartmimarlik/"
-        target="_blank"
-        rel="noopener noreferrer">
-
-        <div class="qr-frame">
-
-          <img
-            src="instagram.png"
-            alt="SofArt Mimarlık Instagram QR kodu">
+          <ul>
+            <li data-t="Projenizin kısa açıklaması ve bulunduğu şehir|A brief project description and its city"></li>
+            <li data-t="Mekân türü ve yaklaşık büyüklüğü|Space type and approximate size"></li>
+            <li data-t="İstediğiniz hizmet ve tasarım beklentileriniz|Desired service and design expectations"></li>
+            <li data-t="Varsa plan, fotoğraf ve ilham görselleri|Plans, photos and inspiration images, if available"></li>
+            <li data-t="Öngördüğünüz zaman planı ve bütçe aralığı|Your anticipated timeline and budget range"></li>
+          </ul>
 
         </div>
 
-      </a>
+        <a class="contact-button" href="mailto:sofartmim@gmail.com?subject=SofArt%20Proje%20Talebi" data-t="E-POSTA GÖNDER ↗|SEND EMAIL ↗"></a>
 
-      <a
-        href="https://www.instagram.com/sofartmimarlik/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="instagram-name">
+      </article>
 
-        @sofartmimarlik
+      <article class="contact-card instagram-card">
 
-      </a>
+        <div class="contact-number">03</div>
 
-      <a
-        href="https://www.instagram.com/sofartmimarlik/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="contact-button">
+        <h3>Instagram</h3>
 
-        INSTAGRAM'I ZİYARET ET
+        <p data-t="Tasarım dünyamızı, mimari ve iç mekân çalışmalarına ilişkin paylaşımlarımızı keşfetmek ve ilham almak için Instagram hesabımızı ziyaret edin.|Explore our design world, architecture and interior design posts, and inspiration on Instagram."></p>
 
-      </a>
+        <a href="https://www.instagram.com/sofartmimarlik/" target="_blank" rel="noopener noreferrer">
+          <div class="qr-frame">
+            <img src="instagram.png" alt="SofA²rt Instagram QR">
+          </div>
+        </a>
+
+        <a class="instagram-name" href="https://www.instagram.com/sofartmimarlik/" target="_blank" rel="noopener noreferrer">@sofartmimarlik</a>
+
+        <a class="contact-button" href="https://www.instagram.com/sofartmimarlik/" target="_blank" rel="noopener noreferrer" data-t="INSTAGRAM'I ZİYARET ET|VISIT INSTAGRAM"></a>
+
+        <div class="contact-note">
+          <h4 data-t="Profilimize nasıl ulaşabilirsiniz?|How to find our profile"></h4>
+          <p data-t="Bilgisayardan ziyaret ediyorsanız telefonunuzun kamerasıyla QR kodu okutabilir, telefondan ziyaret ediyorsanız yukarıdaki bağlantıyı kullanabilirsiniz.|On a computer, scan the QR code with your phone camera. On a phone, use the link above."></p>
+        </div>
+
+      </article>
 
     </div>
+
+    <aside class="contact-feature">
+
+      <div class="photo-frame">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=90" alt="İlham veren doğal dokular ve iç mekân tasarımı" loading="lazy">
+      </div>
+
+      <div class="contact-feature-copy">
+
+        <div class="label">SofA²rt Studio</div>
+
+        <h3 data-t="Her mekânın bir hikâyesi vardır.|Every space has a story."></h3>
+
+        <p data-t="Doğal dokular, dengeli renkler ve özenle düşünülmüş detaylar ile estetik ve işlevselliği buluşturan zamansız mekânlar tasarlıyoruz.|We design timeless spaces that combine beauty and functionality through natural textures, balanced colors and carefully considered details."></p>
+
+        <div class="contact-feature-links">
+          <a class="contact-button" href="#projeler" data-t="GÖRSEL SEÇKİMİZ ↗|VIEW OUR COLLECTION ↗"></a>
+          <a class="contact-button" href="#studyo" data-t="TASARIM STÜDYOSU ↗|DESIGN STUDIO ↗"></a>
+        </div>
+
+      </div>
+
+    </aside>
 
   </div>
 
   <div class="contact-bottom">
 
-    SofA²rt Mimarlık Ofisi<br>
+    <span data-t="SofA²rt Mimarlık Ofisi|SofA²rt Architecture Studio"></span>
 
-    Mimarlık · İç Mimarlık · Tasarım · Danışmanlık
+    <br>
+
+    <span data-t="Mimarlık · İç Mimarlık · Tasarım · Danışmanlık|Architecture · Interior Design · Design · Consultancy"></span>
 
   </div>
 
@@ -1631,80 +1216,2625 @@ footer span {
 
 </main>
 
-<!-- FOOTER -->
-
-<footer>
-
-  <div class="footer-brand">
-    SofA<span>²</span>rt
-  </div>
-
-  <p>MİMARLIK OFİSİ</p>
-
-  <div class="footer-links">
-
-    <a href="#anasayfa">Ana Sayfa</a>
-    <a href="#hakkimizda">Hakkımızda</a>
-    <a href="#hizmetler">Hizmetler</a>
-    <a href="#projeler">Projeler</a>
-    <a href="#iletisim">İletişim</a>
-
-  </div>
-
-  <p>
-    © 2026 <span>SofA²rt</span> —
-    Mimarlık ve İç Mimarlık
-  </p>
-
-</footer>
-
-<button class="top-button" id="topButton" aria-label="Yukarı çık">
-  ↑
-</button>
+<footer>© 2026 SofA²rt — Architecture & Interior Design</footer>
 
 <script>
 
-const menuButton = document.getElementById("menuButton");
-const navLinks = document.getElementById("navLinks");
-const topButton = document.getElementById("topButton");
+const $=id=>document.getElementById(id);
 
-menuButton.addEventListener("click", function() {
+const get=(k,d)=>{
+  try{return localStorage.getItem(k)||d}
+  catch{return d}
+};
 
-  navLinks.classList.toggle("active");
+const put=(k,v)=>{
+  try{localStorage.setItem(k,v)}
+  catch{}
+};
 
-  const isOpen = navLinks.classList.contains("active");
+let lang=get("sofart-language","tr")==="en"?"en":"tr";
+let theme=get("sofart-theme","light");
 
-  menuButton.textContent = isOpen ? "✕" : "☰";
-  menuButton.setAttribute("aria-expanded", isOpen);
+const T=s=>{
+  let a=String(s).split("|");
+  return lang==="en"?a[1]||a[0]:a[0];
+};
+
+const img=(id,w=1200)=>
+  "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w="+w+"&q=85";
+
+/* HİZMETLER */
+
+const services=[
+["⌂","Mimari Proje|Architectural Design","İhtiyaçlara uygun mimari tasarım çözümleri.|Tailored architectural design solutions."],
+["◇","İç Mimarlık|Interior Design","Estetik, konfor ve işlevselliği buluşturan mekânlar.|Interiors combining comfort, beauty and functionality."],
+["⌂","Villa Tasarımı|Villa Design","Yaşam alışkanlıklarına uygun özgün villalar.|Distinctive villas tailored to your lifestyle."],
+["◈","3D Görselleştirme|3D Visualization","Tasarım fikirlerini üç boyutlu ifade etme.|Bringing design concepts to life in 3D."],
+["⌁","Uygulama|Implementation","Tasarımın doğru biçimde mekâna aktarılması.|Bringing design decisions into the physical space."],
+["✧","Danışmanlık|Consultancy","Mekân ve malzeme kararlarında danışmanlık.|Guidance on spatial and material decisions."]
+];
+
+$("services").innerHTML=services.map(a=>
+  `<article class="service"><i>${a[0]}</i><h3 data-t="${a[1]}"></h3><p data-t="${a[2]}"></p></article>`
+).join("");
+
+const photos=[
+  "photo-1600210492486-724fe5c67fb0",
+  "photo-1600607687939-ce8a6c25118c",
+  "photo-1600607687920-4e2a09cf159d",
+  "photo-1616486338812-3dadae4b4ace"
+];
+
+$("gallery").innerHTML=photos.map(p=>
+  `<div class="photo-frame"><img src="${img(p)}" alt="Interior design" loading="lazy"></div>`
+).join("");
+
+$("examples").innerHTML=[
+  photos[0],
+  photos[2],
+  "photo-1615874694520-474822394e73"
+].map(p=>`<div class="photo-frame"><img src="${img(p,500)}" alt="Interior inspiration"></div>`).join("");
+
+$("materialsIntro").innerHTML=[
+["photo-1618221195710-dd6b41faaea6","Doğal Taş|Natural Stone","Doğallık ve zamansızlık.|Natural and timeless."],
+[photos[3],"Ahşap Dokular|Wood Textures","Sıcaklık ve sadelik.|Warmth and simplicity."],
+["photo-1615874694520-474822394e73","Nötr Tonlar|Neutral Tones","Denge ve huzur.|Balance and tranquility."]
+].map(a=>`<article class="material"><div class="photo-frame"><img src="${img(a[0],900)}" alt="${a[1].split("|")[0]}"></div><h3 data-t="${a[1]}"></h3><p data-t="${a[2]}"></p></article>`).join("");
+
+$("process").innerHTML=[
+["Tanışma|Introduction","İhtiyaçları ve beklentileri değerlendiriyoruz.|We discuss your needs and expectations."],
+["Tasarım|Design","Konsept, yerleşim ve malzemeleri geliştiriyoruz.|We develop the concept, layout and materials."],
+["Görselleştirme|Visualization","Tasarımı üç boyutlu olarak sunuyoruz.|We present the design in three dimensions."],
+["Uygulama|Implementation","Uygulama sürecine yönelik çözümler sunuyoruz.|We provide implementation solutions."]
+].map((a,i)=>`<article class="process"><span>0${i+1}</span><h3 data-t="${a[0]}"></h3><p data-t="${a[1]}"></p></article>`).join("");
+
+$("faq").innerHTML=[
+["Hangi alanlarda hizmet veriyorsunuz?|What services do you offer?","Mimari proje, iç mimarlık, villa tasarımı, 3D görselleştirme, uygulama ve danışmanlık.|Architectural and interior design, villa design, 3D visualization, implementation and consultancy."],
+["Proje süreci nasıl başlıyor?|How does a project begin?","İlk görüşmede ihtiyaçlarınızı ve beklentilerinizi değerlendiriyoruz.|We evaluate your requirements and expectations during our first meeting."],
+["3D görselleştirme hizmetiniz var mı?|Do you offer 3D visualization?","Evet. Tasarım fikirlerini üç boyutlu görsellerle ifade ediyoruz.|Yes. We provide three-dimensional visualizations."],
+["Nasıl iletişime geçebilirim?|How can I contact you?","Telefon, e-posta veya Instagram aracılığıyla ulaşabilirsiniz.|Contact us by phone, email or Instagram."]
+].map(a=>`<details><summary data-t="${a[0]}"></summary><p data-t="${a[1]}"></p></details>`).join("");
+
+/* MALZEME KATALOĞU */
+
+const raw=[
+["warmwhite","Kırık Beyaz|Off White","#eee7d9","matte"],
+["snow","Saf Beyaz|Pure White","#f6f5ef","matte"],
+["beige","Kum Beji|Sand Beige","#cfbea6","matte"],
+["greige","Taş Gri|Stone Grey","#b2aaa0","matte"],
+["clay","Terracotta","#b66c4d","matte"],
+["olive","Zeytin Yeşili|Olive Green","#76816a","matte"],
+["sage","Adaçayı|Sage","#a5af9a","matte"],
+["navy","Gece Mavisi|Midnight Blue","#344861","matte"],
+["graphite","Antrasit Lake|Anthracite","#42484a","matte"],
+["black","Mat Siyah|Matte Black","#272b2a","matte"],
+["rose","Pudra Pembe|Dusty Pink","#d3a9a5","matte"],
+["mustard","Hardal Sarısı|Mustard","#c7a252","matte"],
+["blue","Buz Mavisi|Ice Blue","#b7cbd1","matte"],
+["oak","Doğal Meşe|Natural Oak","#bc945e","wood"],
+["whiteoak","Açık Meşe|Light Oak","#d5bb94","wood"],
+["walnut","Koyu Ceviz|Dark Walnut","#765237","wood"],
+["smoked","Füme Meşe|Smoked Oak","#777168","wood"],
+["teak","Tik Ağacı|Teak","#a97242","wood"],
+["ash","Dişbudak|Ash Wood","#c1ab83","wood"],
+["calacatta","Calacatta Mermer|Calacatta Marble","#eee9e0","marble"],
+["nero","Nero Marquina Mermer|Nero Marquina","#343638","marble"],
+["emperador","Emperador Mermer|Emperador Marble","#886c56","marble"],
+["greenmarble","Verde Mermer|Green Marble","#607465","marble"],
+["travertine","Traverten|Travertine","#d6bea1","stone"],
+["limestone","Kireç Taşı|Limestone","#d8d0bd","stone"],
+["basalt","Bazalt|Basalt","#666965","stone"],
+["concrete","Mikro Beton|Microcement","#a6a7a2","stone"],
+["sandconcrete","Kum Beton|Sand Concrete","#c1b09c","stone"],
+["porcelain","Porselen Seramik|Porcelain Tile","#e0dcd1","tile"],
+["graytile","Füme Seramik|Grey Tile","#818783","tile"],
+["zellige","Yeşil Zellige|Green Zellige","#729481","tile"],
+["terracottaTile","Terracotta Seramik|Terracotta Tile","#b57458","tile"],
+["terrazzo","Terrazzo","#d9d2c2","stone"],
+["linen","Keten Beji|Beige Linen","#c6b29a","fabric"],
+["boucle","Ekru Bukle|Cream Bouclé","#eee5d3","fabric"],
+["velvet","Zeytin Kadife|Olive Velvet","#66735c","fabric"],
+["charfabric","Antrasit Keten|Charcoal Linen","#52565a","fabric"],
+["bluefabric","Mavi Kadife|Blue Velvet","#526f89","fabric"],
+["rosefabric","Gül Kurusu|Dusty Rose Fabric","#af777e","fabric"],
+["caramel","Karamel Deri|Caramel Leather","#a26d40","leather"],
+["brass","Fırçalı Pirinç|Brushed Brass","#b6a073","metal"],
+["steel","Paslanmaz Çelik|Stainless Steel","#aeb6b5","metal"],
+["darkmetal","Siyah Metal|Black Metal","#3d4140","metal"],
+["grass","Doğal Çim|Natural Grass","#82956a","grass"],
+["gravel","Çakıl Taşı|Gravel","#b9b0a0","gravel"],
+["rattan","Doğal Rattan|Natural Rattan","#b89b6f","woven"]
+];
+
+const M=Object.fromEntries(raw.map(([id,name,color,type])=>
+  [id,{id,name,color,type}]
+));
+
+const types={
+matte:"Mat / Lake|Matte",
+wood:"Ahşap|Wood",
+marble:"Mermer|Marble",
+stone:"Doğal taş|Natural Stone",
+tile:"Seramik|Tile",
+fabric:"Kumaş|Fabric",
+leather:"Deri|Leather",
+metal:"Metal",
+grass:"Çim|Grass",
+gravel:"Çakıl|Gravel",
+woven:"Rattan"
+};
+
+const groups={
+all:"Tüm malzemeler|All materials",
+matte:"Mat / Lake|Matte",
+wood:"Ahşap|Wood",
+stone:"Taş / Seramik|Stone / Tile",
+textile:"Kumaş / Deri|Fabric / Leather",
+metal:"Metal",
+outdoor:"Dış mekân|Outdoor"
+};
+
+const group=t=>["marble","stone","tile"].includes(t)
+  ?"stone": ["fabric","leather","woven"].includes(t)
+  ?"textile":["grass","gravel"].includes(t)?"outdoor":t;
+
+const R={
+living:{
+name:"Salon|Living Room",
+s:{
+wall:["Duvar|Wall","warmwhite"],
+floor:["Zemin|Floor","whiteoak"],
+sofa:["Koltuk|Sofa","linen"],
+table:["Sehpa|Table","walnut"],
+rug:["Halı|Rug","boucle"],
+storage:["TV Ünitesi|TV Unit","oak"],
+accent:["Aksesuar|Accessories","olive"]
+}},
+kitchen:{
+name:"Mutfak|Kitchen",
+s:{
+wall:["Duvar|Wall","warmwhite"],
+floor:["Zemin|Floor","porcelain"],
+upper:["Üst Dolap|Upper Cabinet","whiteoak"],
+lower:["Alt Dolap|Lower Cabinet","sage"],
+counter:["Tezgâh|Countertop","calacatta"],
+backsplash:["Tezgâh Arkası|Backsplash","travertine"],
+metal:["Metal Detay|Metal Detail","brass"]
+}},
+bedroom:{
+name:"Yatak Odası|Bedroom",
+s:{
+wall:["Duvar|Wall","beige"],
+floor:["Zemin|Floor","oak"],
+headboard:["Başlık / Baza|Bed Frame","linen"],
+bedding:["Nevresim|Bedding","warmwhite"],
+blanket:["Yatak Örtüsü|Blanket","velvet"],
+nightstand:["Komodin|Nightstand","walnut"],
+rug:["Halı|Rug","boucle"]
+}},
+garden:{
+name:"Bahçe & Pergola|Garden & Pergola",
+s:{
+floor:["Zemin|Floor","travertine"],
+beam:["Üst Kiriş|Beam","walnut"],
+posts:["Direkler|Posts","walnut"],
+slats:["Çatı Çıtaları|Roof Slats","teak"],
+furniture:["Mobilya|Furniture","rattan"],
+cushion:["Minder|Cushion","linen"],
+landscape:["Bahçe Zemini|Landscape","grass"]
+}}
+};
+
+const initial=r=>Object.fromEntries(
+Object.entries(R[r].s).map(([k,v])=>[k,{id:v[1]}])
+);
+
+const state=Object.fromEntries(
+Object.keys(R).map(r=>[r,initial(r)])
+);
+
+let room="living",surface="wall",category="all",step=1;
+let mode="normal",lighting="day",angle=35,editor="materials";
+
+const mat=k=>{
+  let s=state[room][k];
+  return s?{...M[s.id],color:s.color||M[s.id].color}:M.linen;
+};
+
+const fixed=(color,type="matte")=>({color,type});
+
+const norm=s=>s.toLocaleLowerCase("tr").normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
+
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+
+const shade=(h,a)=>"#"+rgb(h).map(v=>
+Math.round(a<0?v*(1+a):v+(255-v)*a).toString(16).padStart(2,"0")
+).join("");
+
+const cache=new Map();
+
+function texture(m){
+
+  let key=m.color+m.type;
+
+  if(cache.has(key))return cache.get(key);
+
+  let t=document.createElement("canvas");
+  t.width=t.height=128;
+  let g=t.getContext("2d"),seed=142;
+
+  const rand=()=>{
+    seed=(seed*1664525+1013904223)>>>0;
+    return seed/4294967296;
+  };
+
+  g.fillStyle=m.color;
+  g.fillRect(0,0,128,128);
+
+  if(m.type==="wood"){
+
+    for(let i=0;i<75;i++){
+      let y=rand()*128;
+      g.beginPath();
+      g.strokeStyle=shade(m.color,(rand()-.5)*.35);
+      g.lineWidth=.5+rand();
+      g.moveTo(0,y);
+
+      for(let x=0;x<=128;x+=8)
+        g.lineTo(x,y+Math.sin(x*.06+i)*2+Math.sin(x*.03)*3);
+
+      g.stroke();
+    }
+
+    g.strokeStyle=shade(m.color,-.18);
+
+    for(let y=0;y<128;y+=43)
+      g.strokeRect(0,y,128,43);
+  }
+
+  else if(m.type==="marble"){
+
+    for(let i=0;i<8;i++){
+      let x=rand()*150-20;
+      g.beginPath();
+      g.strokeStyle=shade(m.color,-.25);
+      g.globalAlpha=.4;
+      g.lineWidth=1+rand()*2;
+      g.moveTo(x,0);
+      g.bezierCurveTo(x+40,40,x-40,80,x+20,128);
+      g.stroke();
+    }
+
+    g.globalAlpha=1;
+  }
+
+  else if(m.type==="tile"){
+
+    g.strokeStyle=shade(m.color,-.23);
+
+    for(let x=0;x<128;x+=42)
+      for(let y=0;y<128;y+=42)
+        g.strokeRect(x,y,42,42);
+  }
+
+  else if(["fabric","woven"].includes(m.type)){
+
+    let s=m.type==="woven"?7:3;
+
+    for(let x=0;x<128;x+=s){
+      g.fillStyle=shade(m.color,.14);
+      g.fillRect(x,0,1,128);
+      g.fillRect(0,x,128,1);
+      g.fillStyle=shade(m.color,-.13);
+      g.fillRect(x+1,0,1,128);
+      g.fillRect(0,x+1,128,1);
+    }
+  }
+
+  else{
+
+    for(let i=0;i<(m.type==="grass"?2300:900);i++){
+      g.fillStyle=shade(m.color,(rand()-.5)*.24);
+      g.globalAlpha=.3;
+      g.fillRect(rand()*128,rand()*128,1+rand()*2,1+rand()*2);
+    }
+
+    g.globalAlpha=1;
+  }
+
+  cache.set(key,t);
+
+  return t;
+}
+
+/* MOBİLYA KATALOĞU */
+
+const catalogData={
+living:[
+["sofa","Koltuk|Sofa","sofa",-1.35,-1.85,3.5,1.25,1.1,"sofa",1],
+["table","Sehpa|Coffee Table","table",-1.15,.45,1.75,1.05,.5,"table",1],
+["tv","TV Ünitesi|TV Unit","storage",-1.15,2.25,2.5,.65,.52,"tv",1],
+["rug","Halı|Rug","rug",-.75,.1,4.7,3.65,.025,"rug"],
+["chair","Berjer|Armchair","accent",2.45,-.65,1.05,1.05,1,"armchair"],
+["side","Yan Sehpa|Side Table","table",2.53,-2.15,.65,.65,.58,"table"],
+["plant","Salon Bitkisi|Indoor Plant","accent",3.2,2.1,.65,.65,1.35,"plant"],
+["lamp","Lambader|Floor Lamp","accent",-3.35,.25,.48,.48,1.68,"lamp"],
+["shelf","Kitaplık|Bookcase","storage",-3.3,1.2,.65,1.3,1.65,"wardrobe"]
+],
+kitchen:[
+["counter","Tezgâh|Counter","lower",0,-2.25,6.8,1.1,.9,"kitchen",2],
+["island","Mutfak Adası|Kitchen Island","counter",.55,.15,2.4,1.15,.9,"island",1],
+["fridge","Buzdolabı|Refrigerator","metal",3.3,-.65,.78,.82,1.92,"fridge"],
+["stool","Tabure|Stool","upper",1.3,1.35,.56,.56,.65,"stool"],
+["bench","Oturma Bankı|Banquette","upper",-2.65,-.28,1.95,.78,1,"bench"],
+["dining","Yemek Masası|Dining Table","upper",-2.62,.86,1.65,.85,.76,"table"],
+["chair","Sandalye|Dining Chair","upper",-2.62,1.95,.58,.68,.95,"chair"],
+["plant","Saksı Bitkisi|Potted Plant","upper",3.16,2.05,.53,.53,.95,"plant"]
+],
+bedroom:[
+["bed","Yatak|Bed","headboard",0,-.95,2.7,3.25,.62,"bed",1],
+["night","Komodin|Nightstand","nightstand",-2.15,-2.1,.85,.8,.65,"cabinet"],
+["rug","Halı|Rug","rug",0,.55,4.75,3.6,.025,"rug"],
+["wardrobe","Gardırop|Wardrobe","nightstand",-3.15,0,.92,2.2,2.04,"wardrobe"],
+["bench","Yatak Ucu Pufu|Bed-end Bench","headboard",0,1.64,1.9,.63,.48,"ottoman"],
+["dresser","Şifonyer|Dresser","nightstand",2.75,.85,1.3,.58,.84,"cabinet"],
+["plant","Saksı Bitkisi|Potted Plant","headboard",3.15,2.35,.48,.48,1.12,"plant"],
+["chair","Berjer|Armchair","headboard",2.7,-1.1,1.05,1.05,1,"armchair"]
+],
+garden:[
+["sofa","Bahçe Koltuğu|Garden Sofa","furniture",0,-1.7,3.8,1.25,1.1,"gardenSofa",1],
+["table","Bahçe Sehpası|Garden Table","furniture",0,.6,1.9,1.1,.5,"table",1],
+["chair","Bahçe Berjeri|Garden Chair","cushion",-2.6,.35,1.05,1.05,1,"armchair"],
+["side","Yan Sehpa|Side Table","furniture",2.7,-1.6,.6,.6,.55,"table"],
+["plant","Saksı|Planter","furniture",-2.65,2.17,.6,.6,1.22,"plant"],
+["bench","Bahçe Bankı|Garden Bench","furniture",2.5,1.5,1.55,.7,.8,"bench"]
+]
+};
+
+let uid=0,selected=null;
+
+const layouts={};
+
+function makeObject(a){
+
+  let [key,name,surface,x,z,w,d,h,kind,base]=a;
+
+  return {
+    id:"f"+(++uid),
+    key,name,surface,x,z,w,d,h,kind,
+    base:base||0,
+    locked:base===2,
+    rot:0
+  };
+}
+
+function resetLayout(r){
+  layouts[r]=catalogData[r].filter(a=>a[9]).map(makeObject);
+}
+
+Object.keys(R).forEach(resetLayout);
+
+const getSelected=()=>layouts[room].find(o=>o.id===selected&&!o.locked);
+
+function extents(o){
+
+  let a=o.rot*Math.PI/180;
+  let c=Math.abs(Math.cos(a)),s=Math.abs(Math.sin(a));
+
+  return [(o.w*c+o.d*s)/2,(o.w*s+o.d*c)/2];
+}
+
+function bound(o){
+
+  let [w,d]=extents(o);
+
+  o.x=Math.max(-3.9+w,Math.min(3.9-w,o.x));
+  o.z=Math.max(-2.9+d,Math.min(2.9-d,o.z));
+}
+
+function place(o){
+
+  bound(o);
+
+  if(o.kind==="rug")return true;
+
+  const free=(x,z)=>{
+
+    let [w,d]=extents(o);
+
+    if(Math.abs(x)+w>3.9||Math.abs(z)+d>2.9)return false;
+
+    return !layouts[room].some(q=>
+      q.kind!=="rug"&&q.id!==o.id&&(()=>{
+        let [qw,qd]=extents(q);
+        return Math.abs(x-q.x)<w+qw+.08&&Math.abs(z-q.z)<d+qd+.08;
+      })()
+    );
+  };
+
+  if(free(o.x,o.z))return true;
+
+  let best=null,dist=Infinity;
+
+  for(let z=-2.8;z<=2.8;z+=.2)
+    for(let x=-3.8;x<=3.8;x+=.2){
+
+      let d=(x-o.x)**2+(z-o.z)**2;
+
+      if(d<dist&&free(x,z)){
+        best=[x,z];
+        dist=d;
+      }
+    }
+
+  if(!best)return false;
+
+  [o.x,o.z]=best;
+
+  return true;
+}
+
+function status(s){
+  $("status").textContent=T(s);
+}
+
+function addObject(a){
+
+  if(layouts[room].length>=30){
+    status("Mekânda en fazla 30 eşya olabilir.|Maximum 30 items per room.");
+    return;
+  }
+
+  let o=makeObject(a);
+
+  o.base=0;
+  o.locked=false;
+
+  if(!place(o)){
+    status("Bu eşya için boş alan yok. Önce yer açın.|No free space for this item. Move furniture first.");
+    return;
+  }
+
+  layouts[room].push(o);
+
+  selected=o.id;
+  mode="layout";
+  editor="furniture";
+
+  refresh();
+  draw();
+
+  status("Eşya eklendi. Sürükleyerek taşıyabilirsiniz.|Item added. Drag to move it.");
+}
+
+function move(dx,dz){
+
+  let o=getSelected();
+
+  if(!o)return;
+
+  o.x+=dx;
+  o.z+=dz;
+
+  bound(o);
+  draw();
+}
+
+function rotateFurniture(delta){
+
+  let o=getSelected();
+
+  if(!o)return;
+
+  o.rot=(o.rot+delta+360)%360;
+
+  bound(o);
+  draw();
+}
+
+function removeFurniture(){
+
+  let o=getSelected();
+
+  if(!o)return;
+
+  layouts[room]=layouts[room].filter(q=>q.id!==o.id);
+
+  selected=null;
+
+  refresh();
+  draw();
+}
+
+function duplicateFurniture(){
+
+  let o=getSelected();
+
+  if(!o)return;
+
+  let a=catalogData[room].find(a=>a[0]===o.key);
+
+  if(a)addObject(a);
+}
+
+/* ÇİZİM ARAÇLARI */
+
+const canvas=$("view");
+const c=canvas.getContext("2d");
+const W=canvas.width,H=canvas.height;
+
+const fill=m=>typeof m==="string"
+  ?m:c.createPattern(texture(m),"repeat");
+
+function box(x,y,w,h,m){
+  c.fillStyle=fill(m);
+  c.fillRect(x,y,w,h);
+}
+
+function round(x,y,w,h,r,m){
+  c.beginPath();
+  c.roundRect(x,y,w,h,Math.min(r,w/2,h/2));
+  c.fillStyle=fill(m);
+  c.fill();
+}
+
+function poly(p,m){
+  c.beginPath();
+  p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));
+  c.closePath();
+  c.fillStyle=fill(m);
+  c.fill();
+}
+
+function oval(x,y,rx,ry,m){
+  c.beginPath();
+  c.ellipse(x,y,rx,ry,0,0,Math.PI*2);
+  c.fillStyle=fill(m);
+  c.fill();
+}
+
+const px=W/2,pz=H/2,scale=82;
+
+function plan(){
+
+  box(0,0,W,H,"#e9e2d8");
+
+  box(px-4*scale,pz-3*scale,8*scale,6*scale,mat("floor"));
+
+  c.strokeStyle="#605447";
+  c.lineWidth=5;
+  c.strokeRect(px-4*scale,pz-3*scale,8*scale,6*scale);
+
+  for(let o of [...layouts[room]].sort((a,b)=>
+    Number(b.kind==="rug")-Number(a.kind==="rug")
+  )){
+
+    let w=o.w*scale,d=o.d*scale,m=mat(o.surface);
+
+    c.save();
+    c.translate(px+o.x*scale,pz+o.z*scale);
+    c.rotate(o.rot*Math.PI/180);
+
+    round(-w/2,-d/2,w,d,5,m);
+
+    c.strokeStyle=shade(m.color,-.2);
+    c.lineWidth=1;
+    c.strokeRect(-w/2,-d/2,w,d);
+
+    if(["sofa","gardenSofa","armchair","bench"].includes(o.kind)){
+      box(-w/2+4,-d/2+4,w-8,14,shade(m.color,-.2));
+      box(-w/2+4,-d/2+4,12,d-8,shade(m.color,-.2));
+      box(w/2-16,-d/2+4,12,d-8,shade(m.color,-.2));
+    }
+
+    if(o.kind==="bed"){
+      round(-w/2+8,-d/2+8,w*.43-10,30,5,mat("bedding"));
+      round(w*.01,-d/2+8,w*.43,30,5,mat("bedding"));
+      box(-w/2+5,-d*.05,w-10,d*.5,mat("blanket"));
+    }
+
+    if(o.kind==="tv")
+      round(-w/2+5,-4,w-10,8,2,"#252d2c");
+
+    if(o.kind==="plant")
+      oval(0,0,w*.4,d*.4,"#647b54");
+
+    if(o.id===selected&&!o.locked){
+      c.strokeStyle="#a17d4e";
+      c.lineWidth=3;
+      c.strokeRect(-w/2-3,-d/2-3,w+6,d+6);
+    }
+
+    c.restore();
+
+    if(o.kind!=="rug"){
+
+      let label=T(o.name),x=px+o.x*scale,y=pz+o.z*scale;
+
+      c.font="12px Arial";
+      c.textAlign="center";
+
+      let tw=Math.min(130,c.measureText(label).width+12);
+
+      box(x-tw/2,y-9,tw,18,"#fffdf9");
+
+      c.fillStyle="#42362c";
+      c.fillText(label,x,y+4,tw-6);
+
+      c.textAlign="left";
+    }
+  }
+}
+
+/* 360 DERECE 3D GÖRÜNÜM */
+
+function orbit(rot){
+
+const a=rot*Math.PI/180;
+const cam=[Math.sin(a)*12,7.5,Math.cos(a)*12];
+
+const sub=(a,b)=>a.map((v,i)=>v-b[i]);
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+const unit=a=>a.map(v=>v/Math.hypot(...a));
+
+const cross=(a,b)=>[
+a[1]*b[2]-a[2]*b[1],
+a[2]*b[0]-a[0]*b[2],
+a[0]*b[1]-a[1]*b[0]
+];
+
+const forward=unit(sub([0,1,0],cam));
+const right=unit(cross(forward,[0,1,0]));
+const up=cross(right,forward);
+const faces=[];
+
+let object=null;
+
+function world(p){
+
+  if(!object)return p;
+
+  let a=object.rot*Math.PI/180;
+  let dx=p[0]-object.x,dz=p[2]-object.z;
+
+  return [
+    object.x+dx*Math.cos(a)-dz*Math.sin(a),
+    p[1],
+    object.z+dx*Math.sin(a)+dz*Math.cos(a)
+  ];
+}
+
+function project(p){
+
+  let v=sub(world(p),cam),d=dot(v,forward);
+
+  return [W/2+dot(v,right)*900/d,H/2-35-dot(v,up)*900/d,d];
+}
+
+function face(p,m,l=0){
+  faces.push({p:p.map(project),m,l});
+}
+
+function cube(x,y,z,w,h,d,m){
+
+  let a=x-w/2,b=x+w/2,f=z-d/2,g=z+d/2,t=y+h;
+
+  let p=[
+    [a,y,f],[b,y,f],[b,y,g],[a,y,g],
+    [a,t,f],[b,t,f],[b,t,g],[a,t,g]
+  ];
+
+  [[0,1,5,4],[1,2,6,5],[2,3,7,6],
+   [3,0,4,7],[4,5,6,7]].forEach((ids,i)=>
+    face(ids.map(j=>p[j]),m,[-.18,-.08,-.18,-.08,.1][i])
+  );
+}
+
+function soft(x,y,z,w,h,d,m,r=.07){
+
+  r=Math.min(r,w*.22,d*.22,h*.33);
+
+  function ring(yy,i){
+
+    let a=x-w/2+i,b=x+w/2-i,f=z-d/2+i,g=z+d/2-i;
+
+    let k=Math.max(.005,r-i*.5);
+
+    return [
+      [a+k,yy,f],[b-k,yy,f],
+      [b,yy,f+k],[b,yy,g-k],
+      [b-k,yy,g],[a+k,yy,g],
+      [a,yy,g-k],[a,yy,f+k]
+    ];
+  }
+
+  let b=ring(y,0),mid=ring(y+h-r,0),t=ring(y+h,r*.45);
+
+  for(let i=0;i<8;i++){
+
+    let j=(i+1)%8;
+
+    let l=[-.18,-.12,-.08,-.04,-.03,-.08,-.12,-.18][i];
+
+    face([b[i],b[j],mid[j],mid[i]],m,l);
+    face([mid[i],mid[j],t[j],t[i]],m,l*.4+.04);
+  }
+
+  face(t,m,.12);
+}
+
+const wood=fixed("#735c43","wood");
+const metal=fixed("#303736","metal");
+const brass=fixed("#aa9570","metal");
+
+if(room==="garden")
+  cube(0,-.18,0,8.6,.15,6.6,mat("landscape"));
+
+cube(0,-.12,0,8,.12,6,mat("floor"));
+
+if(room!=="garden"){
+
+  cube(0,0,cam[2]>0?-3.05:3.05,8,room==="kitchen"&&cam[2]>0?2.65:.95,.13,mat("wall"));
+
+  cube(cam[0]>0?-4.05:4.05,0,0,.13,.95,6,mat("wall"));
+
+}
+
+else{
+
+  for(let x of [-3.6,3.6])
+    for(let z of [-2.6,2.6])
+      cube(x,0,z,.2,2.65,.2,mat("posts"));
+
+  for(let z of [-2.6,2.6])
+    cube(0,2.65,z,7.45,.23,.26,mat("beam"));
+
+  for(let x=-3.5;x<=3.6;x+=.75)
+    cube(x,2.88,0,.15,.13,5.45,mat("slats"));
+
+  let f=fixed("#b5a48a","wood");
+
+  for(let x=-4;x<=4;x+=.35)
+    cube(x,0,-3.2,.09,.65,.1,f);
+
+  for(let y of [.23,.52])
+    cube(0,y,-3.2,8,.07,.1,f);
+}
+
+for(const o of layouts[room]){
+
+  object=o;
+
+  const {x,z,w,d,h,kind}=o;
+
+  const m=mat(o.surface);
+
+  function legs(y,mm=wood){
+
+    for(let i of [-1,1])
+      for(let j of [-1,1])
+        cube(x+i*(w/2-.1),0,z+j*(d/2-.1),.09,y,.09,mm);
+  }
+
+  if(kind==="rug"){
+
+    cube(x,.008,z,w,.018,d,m);
+
+  }
+
+  else if(kind==="sofa"||kind==="gardenSofa"){
+
+    let seat=kind==="gardenSofa"?mat("cushion"):m;
+
+    let frame=kind==="gardenSofa"?m:fixed(shade(m.color,-.18),m.type);
+
+    legs(.16);
+
+    soft(x,.15,z,w,.27,d,frame);
+    soft(x,.40,z-d/2+.15,w,.76,.27,frame);
+
+    for(let a of [-1,1])
+      soft(x+a*(w/2-.15),.38,z,.30,.45,d-.06,seat,.09);
+
+    let sw=(w-.65)/3;
+
+    for(let i=-1;i<=1;i++){
+      soft(x+i*(sw+.025),.42,z+.075,sw,.18,d-.43,seat);
+      soft(x+i*(sw+.025),.60,z-d*.29,sw,.49,.32,seat,.09);
+    }
+
+    if(kind==="sofa")
+      for(let a of [-1,1])
+        soft(x+a*w*.3,.60,z-d*.09,.44,.38,.23,mat("accent"));
+  }
+
+  else if(kind==="tv"){
+
+    legs(.1,m);
+    cube(x,.1,z,w,h-.1,d,m);
+    cube(x,h,z,w+.04,.045,d+.04,m);
+
+    for(let i=-1;i<=1;i++){
+      let cw=w/3;
+      cube(x+i*cw,.14,z-d/2-.01,cw-.035,h-.18,.035,m);
+      cube(x+i*cw,h-.09,z-d/2-.035,.18,.025,.025,brass);
+    }
+
+    for(let a of [-1,1]){
+      cube(x+a*w*.29,h+.045,z,.1,.105,.34,metal);
+      cube(x+a*w*.29,h+.11,z,.075,.09,.09,metal);
+    }
+
+    let sw=w*.8,sh=sw*9/16;
+
+    cube(x,h+.18,z,sw,sh,.075,metal);
+
+    cube(x,h+.205,z-.044,sw-.065,sh-.055,.009,fixed("#35464c"));
+
+    face([
+      [x-sw*.47,h+.23,z-.05],
+      [x-sw*.16,h+.23,z-.05],
+      [x+sw*.12,h+.16+sh,z-.05],
+      [x-sw*.31,h+.16+sh,z-.05]
+    ],fixed("#65747a"),-.06);
+
+    soft(x,h+.23,z+.045,sw*.5,sh*.47,.065,metal,.018);
+  }
+
+  else if(kind==="bed"){
+
+    legs(.15);
+
+    soft(x,.14,z,w,.4,d,m,.04);
+    soft(x,.54,z,w-.06,.23,d-.05,mat("bedding"),.06);
+    soft(x,.77,z+d*.18,w-.02,.08,d*.58,mat("blanket"),.025);
+
+    for(let a of [-1,1])
+      soft(x+a*w*.23,.77,z-d*.35,w*.42,.17,.6,mat("bedding"),.06);
+
+    soft(x,0,z-d/2,w,1.35,.21,m,.05);
+  }
+
+  else if(kind==="kitchen"){
+
+    cube(x,0,z,w,.86,d,mat("lower"));
+    cube(x,.86,z,w+.1,.07,d+.1,mat("counter"));
+    cube(x,.93,z-.68,w,.89,.12,mat("backsplash"));
+    cube(x,1.75,z-.42,w,.7,.64,mat("upper"));
+
+    for(let i=0;i<7;i++){
+
+      let ww=w/7,xx=x-w/2+(i+.5)*ww;
+
+      cube(xx,.12,z+d/2+.006,ww-.025,.71,.04,mat("lower"));
+      cube(xx,.70,z+d/2+.05,.27,.035,.045,mat("metal"));
+      cube(xx,1.77,z-.078,ww-.025,.66,.055,mat("upper"));
+      cube(xx+ww*.34,1.9,z-.041,.034,.2,.045,mat("metal"));
+    }
+
+    cube(x+1.35,.94,z,.92,.021,.62,metal);
+
+    for(let a of [-1,1])
+      for(let b of [-1,1])
+        cube(x+1.35+a*.21,.965,z+b*.14,.22,.01,.18,fixed("#565d5b"));
+
+    cube(x-1.6,.94,z,.85,.025,.65,fixed("#677472","metal"));
+    cube(x-1.6,.965,z-.22,.06,.32,.06,mat("metal"));
+    cube(x-1.6,1.285,z-.12,.06,.05,.24,mat("metal"));
+  }
+
+  else if(kind==="island"){
+
+    cube(x,.05,z,w-.18,.77,d-.18,mat("lower"));
+    cube(x,0,z,w-.35,.08,d-.32,fixed(shade(mat("lower").color,-.24)));
+
+    for(let i=-1;i<=1;i++){
+
+      let ww=(w-.24)/3;
+
+      cube(x+i*ww,.16,z+d/2-.04,ww-.025,.58,.075,mat("lower"));
+      cube(x+i*ww,.67,z+d/2+.018,.22,.035,.045,mat("metal"));
+
+    }
+
+    soft(x,.82,z,w+.12,.1,d+.12,mat("counter"),.035);
+  }
+
+  else if(kind==="table"||kind==="stool"){
+
+    let top=h-.09;
+
+    legs(top,kind==="stool"?mat("metal"):m);
+
+    soft(x,top,z,w,.09,d,m,.025);
+
+    if(kind==="stool"){
+      cube(x,.22,z,w-.1,.045,.055,wood);
+      cube(x,.22,z,.055,.045,d-.1,wood);
+    }
+  }
+
+  else if(["armchair","bench","chair","ottoman"].includes(kind)){
+
+    let seat=kind==="bench"
+      ?fixed("#dacbb4","fabric")
+      :kind==="chair"?fixed("#d6c4aa","fabric"):m;
+
+    let y=kind==="chair"?.4:.18;
+
+    legs(y);
+
+    soft(x,y,z,w,.2,d,wood,.035);
+    soft(x,y+.2,z,w-.06,.14,d-.06,seat,.045);
+
+    if(kind!=="ottoman"){
+
+      soft(x,y+.26,z-d/2+.1,w-.05,kind==="chair"?.25:.47,.2,seat,.06);
+
+      if(kind!=="chair")
+        for(let a of [-1,1])
+          soft(x+a*(w/2-.1),y+.23,z,.2,.29,d-.04,seat,.06);
+
+      if(kind==="bench")
+        for(let a of [-1,1])
+          soft(x+a*w*.23,.57,z-d*.18,w*.4,.32,.17,seat,.055);
+    }
+  }
+
+  else if(kind==="fridge"){
+
+    soft(x,0,z,w,h,d,fixed("#b6bcb9","metal"),.04);
+
+    cube(x,h*.31,z+d/2+.007,w-.04,.02,.015,metal);
+
+    for(let y of [.32,1.04])
+      cube(x-w*.32,y,z+d/2+.03,.045,.35,.045,metal);
+  }
+
+  else if(kind==="wardrobe"){
+
+    cube(x,0,z,w,h,d,m);
+
+    for(let a of [-1,1]){
+      cube(x+w/2+.008,.05,z+a*d/4,.035,h-.1,d/2-.025,m);
+      cube(x+w/2+.045,h*.43,z+a*.12,.04,.26,.035,brass);
+    }
+  }
+
+  else if(kind==="plant"){
+
+    soft(x,0,z,w*.8,.32,d*.8,fixed("#b6a083","stone"),.055);
+
+    cube(x,.29,z,w*.68,.03,d*.68,fixed("#514539"));
+    cube(x,.31,z,.055,h-.45,.055,fixed("#6f684f"));
+
+    for(let i=0;i<9;i++)
+      soft(x+Math.cos(i*2.4)*w*.27,.42+i*(h-.51)/9,
+        z+Math.sin(i*2.4)*d*.27,w*.5,.23,d*.47,
+        fixed(i%2?"#5d7754":"#82956c"),.07);
+  }
+
+  else if(kind==="lamp"){
+
+    soft(x,0,z,w,.045,d,brass,.02);
+    cube(x,.04,z,.045,h-.26,.045,brass);
+    soft(x,h-.35,z,w,.35,d,fixed("#e6dac3","fabric"),.08);
+  }
+
+  else{
+
+    cube(x,.04,z,w,h-.04,d,m);
+    cube(x,h,z,w+.04,.045,d+.02,m);
+
+    for(let i=0;i<3;i++){
+      cube(x,.08+i*h*.27,z+d/2+.01,w-.06,h*.24,.027,m);
+      cube(x,.18+i*h*.27,z+d/2+.035,w*.24,.025,.025,brass);
+    }
+  }
+}
+
+object=null;
+
+let bg=c.createLinearGradient(0,0,W,H);
+
+bg.addColorStop(0,"#f5efe5");
+bg.addColorStop(1,"#ded3c2");
+
+c.fillStyle=bg;
+c.fillRect(0,0,W,H);
+
+const im=c.getImageData(0,0,W,H);
+const pixels=im.data;
+const depth=new Float32Array(W*H);
+const texCache=new Map();
+
+function tex(m){
+
+  let k=m.color+m.type;
+
+  if(!texCache.has(k))
+    texCache.set(k,texture(m).getContext("2d").getImageData(0,0,128,128).data);
+
+  return texCache.get(k);
+}
+
+function triangle(a,b,d,m,l){
+
+  let den=(b[1]-d[1])*(a[0]-d[0])+(d[0]-b[0])*(a[1]-d[1]);
+
+  if(Math.abs(den)<.00001)return;
+
+  let x0=Math.max(0,Math.floor(Math.min(a[0],b[0],d[0])));
+  let x1=Math.min(W-1,Math.ceil(Math.max(a[0],b[0],d[0])));
+  let y0=Math.max(0,Math.floor(Math.min(a[1],b[1],d[1])));
+  let y1=Math.min(H-1,Math.ceil(Math.max(a[1],b[1],d[1])));
+
+  let t=tex(m),alpha=Math.abs(l),target=l>=0?255:15;
+
+  for(let y=y0;y<=y1;y++)
+    for(let x=x0;x<=x1;x++){
+
+      let u=((b[1]-d[1])*(x+.5-d[0])+(d[0]-b[0])*(y+.5-d[1]))/den;
+
+      let v=((d[1]-a[1])*(x+.5-d[0])+(a[0]-d[0])*(y+.5-d[1]))/den;
+
+      let w=1-u-v;
+
+      if(u<0||v<0||w<0)continue;
+
+      let z=u/a[2]+v/b[2]+w/d[2],i=y*W+x;
+
+      if(z<=depth[i])continue;
+
+      depth[i]=z;
+
+      let j=((y%128)*128+x%128)*4;
+
+      for(let k=0;k<3;k++)
+        pixels[i*4+k]=t[j+k]*(1-alpha)+target*alpha;
+
+      pixels[i*4+3]=255;
+    }
+}
+
+for(let f of faces)
+  for(let i=1;i<f.p.length-1;i++)
+    triangle(f.p[0],f.p[i],f.p[i+1],f.m,f.l);
+
+c.putImageData(im,0,0);
+
+}
+
+/* NORMAL GÖRÜNÜM */
+
+function normal(){
+
+  if(room==="garden"){
+
+    box(0,0,W,H,"#dcded0");
+
+    poly([[0,310],[150,150],[300,290],[455,160],
+          [640,300],[800,180],[1000,295],[1000,440],[0,440]],"#a6b49b");
+
+    box(0,350,W,270,mat("landscape"));
+
+    for(let x=0;x<W;x+=35)
+      box(x,302,12,60,"#b5a48a");
+
+    box(0,320,W,7,"#9f8d74");
+    box(0,345,W,7,"#9f8d74");
+
+    poly([[175,365],[825,365],[990,610],[10,610]],mat("floor"));
+
+    box(175,155,40,365,mat("posts"));
+    box(785,155,40,365,mat("posts"));
+
+    box(145,135,710,40,mat("beam"));
+
+    for(let x=145;x<855;x+=75)
+      poly([[x,135],[x+20,135],[x+80,85],[x+60,85]],mat("slats"));
+
+    let m=mat("furniture"),b=mat("cushion");
+
+    round(280,350,440,135,18,m);
+    round(300,345,400,90,18,b);
+    round(290,425,420,45,12,b);
+
+    round(275,400,42,80,9,m);
+    round(683,400,42,80,9,m);
+
+    box(300,475,12,25,m);
+    box(687,475,12,25,m);
+
+    box(400,530,12,48,m);
+    box(588,530,12,48,m);
+
+    oval(500,530,125,26,m);
+
+    return;
+  }
+
+  box(0,0,W,420,mat("wall"));
+  box(0,390,W,230,mat("floor"));
+  box(0,390,W,10,"#e8dfd0");
+
+  if(room==="living"){
+
+    let s=mat("sofa"),w=mat("storage"),t=mat("table");
+
+    round(105,455,790,145,22,mat("rug"));
+
+    box(305,70,155,130,"#8e7659");
+    box(310,75,145,120,"#ebdfce");
+
+    poly([[320,184],[367,110],[445,184]],"#89957e");
+
+    box(475,95,110,95,"#9b8366");
+    box(481,101,98,83,"#e9dcc8");
+
+    oval(530,140,28,28,"#b68c6a");
+
+    box(742,340,225,105,w);
+
+    for(let x=748;x<960;x+=71)
+      box(x,347,2,93,shade(w.color,-.2));
+
+    round(751,207,207,122,5,"#262c2b");
+    round(757,213,195,110,3,"#35464c");
+
+    poly([[758,214],[865,214],[790,322],[758,322]],"#4c5b5d");
+
+    box(778,329,8,11,"#303736");
+    box(927,329,8,11,"#303736");
+
+    box(162,473,12,43,"#6d5540");
+    box(638,473,12,43,"#6d5540");
+
+    round(130,260,550,235,25,fixed(shade(s.color,-.13),s.type));
+
+    for(let i=0;i<3;i++){
+      round(151+i*170,270,163,138,20,s);
+      round(151+i*170,399,163,65,16,fixed(shade(s.color,.06),s.type));
+    }
+
+    round(120,361,55,135,15,s);
+    round(639,361,55,135,15,s);
+
+    round(183,324,72,73,13,mat("accent"));
+    round(552,324,72,73,13,mat("accent"));
+
+    box(363,534,15,53,t);
+    box(657,534,15,53,t);
+
+    oval(518,533,160,37,fixed(shade(t.color,-.16),t.type));
+    oval(518,523,160,35,t);
+  }
+
+  else if(room==="kitchen"){
+
+    let u=mat("upper"),l=mat("lower"),t=mat("counter");
+
+    box(100,80,800,145,u);
+
+    for(let i=0;i<7;i++){
+      let x=104+i*113;
+      box(x,84,109,136,u);
+      box(x+108,84,2,136,shade(u.color,-.22));
+      box(x+93,160,5,32,mat("metal"));
+    }
+
+    box(100,225,800,150,mat("backsplash"));
+
+    box(113,385,774,135,l);
+
+    for(let i=0;i<6;i++){
+      let x=117+i*128;
+      box(x,390,124,122,l);
+      box(x+123,390,2,122,shade(l.color,-.23));
+      box(x+42,406,41,5,mat("metal"));
+    }
+
+    poly([[96,377],[125,352],[875,352],[904,377]],t);
+
+    box(96,377,808,20,t);
+
+    poly([[202,373],[215,355],[341,355],[355,373]],"#4c5655");
+
+    c.strokeStyle=mat("metal").color;
+    c.lineWidth=7;
+
+    c.beginPath();
+    c.moveTo(283,357);
+    c.lineTo(283,307);
+    c.bezierCurveTo(283,273,326,273,326,308);
+    c.lineTo(326,320);
+    c.stroke();
+
+    poly([[625,375],[640,353],[780,353],[793,375]],"#292e2d");
+
+    for(let x of [665,750])
+      for(let y of [360,369]){
+        c.beginPath();
+        c.strokeStyle="#818985";
+        c.lineWidth=1.2;
+        c.ellipse(x,y,17,4,0,0,7);
+        c.stroke();
+      }
+
+    round(637,397,146,115,3,"#343a39");
+
+    box(646,408,128,13,"#a0a6a3");
+    box(648,427,124,73,"#222827");
+    box(661,441,98,46,"#47514e");
+
+    if(layouts[room].some(o=>o.kind==="bench")){
+
+      let b=fixed("#dacbb4","fabric");
+
+      box(95,564,11,45,u);
+      box(352,564,11,45,u);
+
+      round(75,463,310,125,18,u);
+      round(88,472,284,75,16,b);
+      round(88,541,284,41,12,b);
+
+      box(229,477,2,67,"#b19e86");
+
+      round(75,528,26,50,8,b);
+      round(359,528,26,50,8,b);
+    }
+  }
+
+  else{
+
+    let b=mat("headboard"),n=mat("nightstand");
+
+    round(130,466,740,135,23,mat("rug"));
+
+    if(layouts[room].some(o=>o.key==="night"))
+      for(let x of [85,775]){
+        box(x,345,140,125,n);
+        box(x+10,400,120,2,shade(n.color,-.22));
+        box(x+50,376,40,5,"#b39c77");
+        box(x+50,431,40,5,"#b39c77");
+        box(x+15,470,10,25,n);
+        box(x+115,470,10,25,n);
+      }
+
+    round(270,88,460,300,25,b);
+
+    for(let x=345;x<730;x+=75)
+      box(x,105,2,250,shade(b.color,-.13));
+
+    box(195,525,18,50,n);
+    box(785,525,18,50,n);
+
+    poly([[315,323],[685,323],[840,495],[160,495]],b);
+
+    round(160,490,680,60,12,b);
+
+    poly([[310,290],[690,290],[832,451],[168,451]],mat("bedding"));
+
+    round(168,450,664,51,13,mat("bedding"));
+    round(317,236,175,91,23,mat("bedding"));
+    round(508,236,175,91,23,mat("bedding"));
+
+    poly([[251,360],[749,360],[832,451],[168,451]],mat("blanket"));
+
+    round(168,451,664,42,8,mat("blanket"));
+  }
+}
+
+function draw(){
+
+  c.clearRect(0,0,W,H);
+
+  if(mode==="layout")plan();
+  else if(mode==="orbit")orbit(angle);
+  else normal();
+
+  if(mode!=="layout"&&lighting!=="day"){
+
+    box(0,0,W,H,lighting==="warm"
+      ?"rgba(222,155,67,.19)"
+      :"rgba(22,32,65,.42)");
+
+    if(lighting==="night"){
+
+      let g=c.createRadialGradient(W*.36,H*.3,10,W*.36,H*.3,W*.47);
+
+      g.addColorStop(0,"rgba(255,187,103,.4)");
+      g.addColorStop(1,"rgba(255,187,103,0)");
+
+      c.fillStyle=g;
+      c.fillRect(0,0,W,H);
+
+    }
+  }
+
+  c.font="13px Georgia";
+  c.textAlign="right";
+  c.fillStyle="#726453";
+
+  c.fillText("SofA²rt / Design Studio",W-18,H-14);
+
+  c.textAlign="left";
+
+  signature();
+}
+
+/* ÜÇ ADIMLI MALZEME DÜZENLEYİCİ */
+
+function button(text,fn,cls=""){
+
+  let b=document.createElement("button");
+
+  b.type="button";
+  b.textContent=text;
+  b.className=cls;
+  b.onclick=fn;
+
+  return b;
+}
+
+function stepTo(n){
+
+  step=n;
+  editor="materials";
+
+  refreshEditor();
+}
+
+function refreshEditor(){
+
+  $("materialPanel").hidden=editor!=="materials";
+  $("furniturePanel").hidden=editor!=="furniture";
+
+  $("editMaterials").classList.toggle("active",editor==="materials");
+  $("editFurniture").classList.toggle("active",editor==="furniture");
+
+  for(let n=1;n<=3;n++)
+    $("step"+n).hidden=step!==n;
+
+  document.querySelectorAll(".steps button").forEach(b=>
+    b.classList.toggle("active",+b.dataset.step===step)
+  );
+
+  $("selectionSummary").textContent=
+    T(R[room].s[surface][0])+" · "+T(mat(surface).name);
+
+  $("surfaces").replaceChildren();
+
+  for(let [id,s] of Object.entries(R[room].s)){
+
+    let b=button(T(s[0]),()=>{
+
+      surface=id;
+
+      category="all";
+
+      $("search").value="";
+
+      stepTo(2);
+
+    },surface===id?"active":"");
+
+    let dot=document.createElement("i");
+    dot.className="dot";
+    dot.style.background=mat(id).color;
+
+    b.prepend(dot);
+
+    $("surfaces").append(b);
+  }
+
+  $("categories").replaceChildren();
+
+  for(let [id,name] of Object.entries(groups))
+    $("categories").append(button(T(name),()=>{
+
+      category=id;
+
+      $("search").value="";
+
+      stepTo(3);
+
+    },category===id?"active":""));
+
+  $("color").value=mat(surface).color;
+  $("hex").value=mat(surface).color.toUpperCase();
+
+  if(step===3)swatches();
+
+  $("catalog").replaceChildren();
+
+  for(let a of catalogData[room].filter(a=>a[9]!==2)){
+
+    let b=button(T(a[1]),()=>addObject(a));
+
+    let plus=document.createElement("b");
+    plus.textContent="＋";
+
+    b.append(plus);
+
+    $("catalog").append(b);
+  }
+
+  $("furnitureCount").textContent=
+    layouts[room].length+" "+T("eşya yerleştirildi.|items placed.");
+}
+
+function swatches(){
+
+  let q=norm($("search").value);
+
+  let items=Object.values(M).filter(m=>
+    (category==="all"||group(m.type)===category||q.length>0)&&
+    norm(m.name+" "+types[m.type]+" "+m.color).includes(q)
+  );
+
+  $("count").textContent=items.length+" "+T("seçenek|options");
+
+  $("swatches").replaceChildren();
+
+  for(let m of items){
+
+    let b=button("",()=>{
+
+      state[room][surface]={id:m.id};
+
+      refreshEditor();
+      draw();
+
+      status("Malzeme uygulandı.|Material applied.");
+
+    },"swatch");
+
+    let p=document.createElement("canvas");
+
+    p.width=128;
+    p.height=48;
+
+    p.getContext("2d").drawImage(texture(m),0,0,128,128,0,0,128,48);
+
+    let span=document.createElement("span");
+    span.textContent=T(m.name);
+
+    let small=document.createElement("small");
+    small.textContent=T(types[m.type]);
+
+    b.append(p,span,small);
+
+    $("swatches").append(b);
+  }
+
+  if(!items.length)
+    $("swatches").textContent=T("Sonuç bulunamadı.|No results.");
+}
+
+function parseColor(v){
+
+  v=v.trim();
+
+  if(/^#?[a-f0-9]{6}$/i.test(v))
+    return "#"+v.replace("#","").toLowerCase();
+
+  if(/^#?[a-f0-9]{3}$/i.test(v))
+    return "#"+v.replace("#","").split("").map(x=>x+x).join("").toLowerCase();
+
+  let m=v.match(/^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/i);
+
+  return m&&m.slice(1).every(v=>+v<=255)
+    ?"#"+m.slice(1).map(v=>(+v).toString(16).padStart(2,"0")).join("")
+    :null;
+}
+
+$("search").oninput=swatches;
+
+$("clearSearch").onclick=()=>{
+
+  $("search").value="";
+
+  swatches();
+
+};
+
+$("color").oninput=()=>{
+
+  $("hex").value=$("color").value.toUpperCase();
+
+};
+
+$("hex").oninput=()=>{
+
+  let v=parseColor($("hex").value);
+
+  if(v)$("color").value=v;
+
+};
+
+$("applyColor").onclick=()=>{
+
+  let v=parseColor($("hex").value);
+
+  if(!v){
+
+    status("Geçerli HEX veya RGB girin.|Enter a valid HEX or RGB code.");
+
+    return;
+  }
+
+  state[room][surface].color=v;
+
+  refreshEditor();
+
+  draw();
+
+  status("Renk uygulandı.|Color applied.");
+
+};
+
+document.querySelectorAll("[data-step]").forEach(b=>
+  b.onclick=()=>stepTo(+b.dataset.step)
+);
+
+$("editMaterials").onclick=()=>{
+
+  editor="materials";
+
+  refreshEditor();
+
+};
+
+$("editFurniture").onclick=()=>{
+
+  editor="furniture";
+
+  mode="layout";
+
+  refresh();
+
+  draw();
+
+};
+
+/* STÜDYO KONTROLLERİ */
+
+function refresh(){
+
+  $("roomTabs").replaceChildren();
+
+  for(let [id,r] of Object.entries(R))
+    $("roomTabs").append(button(T(r.name),()=>{
+
+      room=id;
+
+      surface=Object.keys(r.s)[0];
+
+      category="all";
+
+      step=1;
+
+      selected=null;
+
+      $("search").value="";
+
+      refresh();
+
+      draw();
+
+    },room===id?"active":""));
+
+  document.querySelectorAll("[data-mode]").forEach(b=>
+    b.classList.toggle("active",b.dataset.mode===mode)
+  );
+
+  document.querySelectorAll("[data-light]").forEach(b=>
+    b.classList.toggle("active",b.dataset.light===lighting)
+  );
+
+  $("orbitTools").hidden=mode!=="orbit";
+
+  $("layoutTools").hidden=mode!=="layout";
+
+  $("angle").value=angle;
+
+  $("angleValue").textContent=Math.round(angle)+"°";
+
+  if(!getSelected())selected=null;
+
+  let active=getSelected();
+
+  $("selectedName").textContent=active
+    ?T("Seçili eşya: |Selected item: ")+T(active.name)
+    :T("Henüz eşya seçilmedi.|No item selected.");
+
+  $("selectedName").classList.toggle("has-selection",!!active);
+
+  for(let id of ["remove","duplicate","turnLeft","turnRight"])
+    $(id).disabled=!active;
+
+  document.querySelectorAll("[data-move]").forEach(b=>
+    b.disabled=!active
+  );
+
+  $("hint").textContent=mode==="orbit"
+    ?T("Görseli sürükleyerek döndürün. Yerleşiminiz burada görünür.|Drag to rotate and view your arrangement.")
+    :mode==="layout"
+    ?T("Eşyayı sürükleyin, oklarla taşıyın veya 45° döndürün. Yeni eşya eklemek için kataloğu kullanın.|Drag furniture, use arrows or rotate 45°. Use the catalogue to add items.")
+    :T("Renk ve malzeme önizlemesi. Kişisel mobilya yerleşiminizi 360° görünümde inceleyin.|Material preview. View your custom furniture layout in 360° mode.");
+
+  canvas.style.cursor=mode==="orbit"
+    ?"grab":mode==="layout"?"move":"default";
+
+  refreshEditor();
+}
+
+document.querySelectorAll("[data-mode]").forEach(b=>
+  b.onclick=()=>{
+
+    mode=b.dataset.mode;
+
+    if(mode==="layout")editor="furniture";
+
+    refresh();
+
+    draw();
+
+  }
+);
+
+document.querySelectorAll("[data-light]").forEach(b=>
+  b.onclick=()=>{
+
+    lighting=b.dataset.light;
+
+    refresh();
+
+    draw();
+
+  }
+);
+
+$("angle").oninput=()=>{
+
+  angle=+$("angle").value;
+
+  $("angleValue").textContent=angle+"°";
+
+  draw();
+
+};
+
+document.querySelectorAll("[data-move]").forEach(b=>
+  b.onclick=()=>{
+
+    let [x,z]=b.dataset.move.split(",").map(Number);
+
+    move(x*.15,z*.15);
+
+  }
+);
+
+$("turnLeft").onclick=()=>rotateFurniture(-45);
+
+$("turnRight").onclick=()=>rotateFurniture(45);
+
+$("remove").onclick=removeFurniture;
+
+$("duplicate").onclick=duplicateFurniture;
+
+$("resetLayout").onclick=()=>{
+
+  resetLayout(room);
+
+  selected=null;
+
+  refresh();
+
+  draw();
+
+};
+
+$("preview360").onclick=()=>{
+
+  mode="orbit";
+
+  refresh();
+
+  draw();
+
+};
+
+$("resetRoom").onclick=()=>{
+
+  state[room]=initial(room);
+
+  resetLayout(room);
+
+  selected=null;
+
+  lighting="day";
+
+  category="all";
+
+  step=1;
+
+  $("search").value="";
+
+  refresh();
+
+  draw();
+
+};
+
+let drag=null,pending=false;
+
+function schedule(){
+
+  if(pending)return;
+
+  pending=true;
+
+  requestAnimationFrame(()=>{
+
+    pending=false;
+
+    draw();
+
+  });
+}
+
+function position(e){
+
+  let b=canvas.getBoundingClientRect();
+
+  return [
+    (e.clientX-b.left)*W/b.width,
+    (e.clientY-b.top)*H/b.height
+  ];
+}
+
+canvas.addEventListener("pointerdown",e=>{
+
+  let [x,y]=position(e);
+
+  if(mode==="orbit"){
+
+    drag={kind:"orbit",x,a:angle};
+
+    canvas.style.cursor="grabbing";
+  }
+
+  else if(mode==="layout"){
+
+    let xx=(x-px)/scale,zz=(y-pz)/scale;
+
+    let items=[...layouts[room]].reverse().filter(o=>!o.locked)
+      .sort((a,b)=>Number(a.kind==="rug")-Number(b.kind==="rug"));
+
+    let o=items.find(q=>{
+
+      let a=-q.rot*Math.PI/180;
+
+      let dx=xx-q.x,dz=zz-q.z;
+
+      return Math.abs(dx*Math.cos(a)-dz*Math.sin(a))<=q.w/2&&
+             Math.abs(dx*Math.sin(a)+dz*Math.cos(a))<=q.d/2;
+    });
+
+    if(!o){
+
+      selected=null;
+
+      drag=null;
+
+      refresh();
+
+      draw();
+
+      return;
+    }
+
+    selected=o.id;
+
+    drag={
+      kind:"layout",
+      o,
+      dx:xx-o.x,
+      dz:zz-o.z
+    };
+
+    refresh();
+
+    draw();
+  }
+
+  else return;
+
+  canvas.setPointerCapture?.(e.pointerId);
 
 });
 
-document.querySelectorAll(".nav-links a").forEach(function(link) {
+canvas.addEventListener("pointermove",e=>{
 
-  link.addEventListener("click", function() {
+  if(!drag)return;
 
-    navLinks.classList.remove("active");
-    menuButton.textContent = "☰";
-    menuButton.setAttribute("aria-expanded", "false");
+  let [x,y]=position(e);
+
+  if(drag.kind==="orbit"){
+
+    angle=(drag.a+(x-drag.x)*.45+3600)%360;
+
+    $("angle").value=angle;
+
+    $("angleValue").textContent=Math.round(angle)+"°";
+
+  }
+
+  else{
+
+    drag.o.x=(x-px)/scale-drag.dx;
+
+    drag.o.z=(y-pz)/scale-drag.dz;
+
+    bound(drag.o);
+
+  }
+
+  schedule();
+
+});
+
+for(let name of ["pointerup","pointercancel","lostpointercapture"])
+  canvas.addEventListener(name,()=>{
+
+    drag=null;
+
+    canvas.style.cursor=mode==="orbit"
+      ?"grab":mode==="layout"?"move":"default";
+  });
+
+canvas.addEventListener("keydown",e=>{
+
+  if(mode!=="layout")return;
+
+  let keys={
+    ArrowLeft:[-.15,0],
+    ArrowRight:[.15,0],
+    ArrowUp:[0,-.15],
+    ArrowDown:[0,.15]
+  };
+
+  if(keys[e.key]){
+    e.preventDefault();
+    move(...keys[e.key]);
+  }
+
+  else if(e.key.toLowerCase()==="r"){
+    e.preventDefault();
+    rotateFurniture(45);
+  }
+
+  else if(e.key==="Delete"){
+    e.preventDefault();
+    removeFurniture();
+  }
+
+});
+
+/* TARZ TESTİ */
+
+const profiles={
+
+minimal:[
+"Minimalist",
+"Açık renkler ve sade yüzeyler.|Light colors and simple surfaces.",
+["snow","warmwhite","greige","whiteoak","boucle"],
+"whiteoak","boucle","greige","calacatta","whiteoak"
+],
+
+natural:[
+"Doğal ve Sıcak|Warm and Natural",
+"Ahşap, keten ve yumuşak toprak tonları.|Wood, linen and soft earth tones.",
+["beige","oak","linen","sage","travertine"],
+"oak","linen","sage","travertine","oak"
+],
+
+modern:[
+"Modern ve Sofistike|Modern and Sophisticated",
+"Güçlü kontrastlar ve metal detaylar.|Bold contrasts and metal accents.",
+["graphite","snow","smoked","nero","steel"],
+"smoked","charfabric","navy","nero","graytile"
+],
+
+classic:[
+"Zamansız Klasik|Timeless Classic",
+"Krem, mermer, ceviz ve pirinç detaylar.|Cream, marble, walnut and brass accents.",
+["warmwhite","walnut","calacatta","brass","velvet"],
+"walnut","linen","velvet","calacatta","oak"
+],
+
+mediterranean:[
+"Akdeniz Doğallığı|Mediterranean",
+"Kum, terracotta ve doğal dokular.|Sand, terracotta and natural textures.",
+["beige","clay","olive","travertine","rattan"],
+"teak","linen","clay","travertine","terracottaTile"
+]
+};
+
+const questions=[
+[
+"Sade ve huzurlu|Simple and peaceful",
+"Sıcak ve doğal|Warm and natural",
+"Modern ve güçlü|Modern and bold",
+"Zarif ve zamansız|Elegant and timeless",
+"Ferah ve samimi|Airy and inviting"
+],
+[
+"Mat lake ve açık ahşap|Matte and light wood",
+"Meşe ve keten|Oak and linen",
+"Beton ve metal|Concrete and metal",
+"Mermer ve ceviz|Marble and walnut",
+"Traverten ve hasır|Travertine and wicker"
+],
+[
+"Beyaz ve açık gri|White and light grey",
+"Bej ve toprak|Beige and earth tones",
+"Antrasit ve lacivert|Anthracite and navy",
+"Krem ve altın|Cream and gold",
+"Terracotta ve zeytin|Terracotta and olive"
+]
+];
+
+let profile=null;
+
+function initQuiz(){
+
+  questions.forEach((q,i)=>{
+
+    let el=$("q"+(i+1));
+
+    let old=el.value;
+
+    el.replaceChildren();
+
+    let empty=document.createElement("option");
+
+    empty.value="";
+
+    empty.textContent=T("Bir seçenek seçin|Choose an option");
+
+    el.append(empty);
+
+    q.forEach((s,j)=>{
+
+      let o=document.createElement("option");
+
+      o.value=Object.keys(profiles)[j];
+
+      o.textContent=T(s);
+
+      el.append(o);
+
+    });
+
+    el.value=old||"";
 
   });
 
-});
+  showProfile();
+}
 
-window.addEventListener("scroll", function() {
+function showProfile(){
 
-  topButton.classList.toggle("show", window.scrollY > 500);
+  if(!profile)return;
 
-});
+  let p=profiles[profile];
 
-topButton.addEventListener("click", function() {
+  $("quizResult").hidden=false;
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
+  $("quizTitle").textContent=T(p[0]);
+
+  $("quizDescription").textContent=T(p[1]);
+
+  $("palette").replaceChildren();
+
+  for(let id of p[2]){
+
+    let m=M[id];
+
+    let b=button(T(m.name)+" "+m.color.toUpperCase(),()=>{
+
+      state[room][surface].color=m.color;
+
+      refreshEditor();
+
+      draw();
+
+    });
+
+    let s=document.createElement("span");
+
+    s.style.background=m.color;
+
+    b.prepend(s);
+
+    $("palette").append(b);
+  }
+}
+
+$("quizForm").onsubmit=e=>{
+
+  e.preventDefault();
+
+  let a=[1,2,3].map(i=>$("q"+i).value);
+
+  if(a.some(v=>!profiles[v]))return;
+
+  let score={};
+
+  a.forEach(v=>score[v]=(score[v]||0)+1);
+
+  profile=a.reduce((b,v)=>score[v]>score[b]?v:b);
+
+  showProfile();
+
+};
+
+$("applyPalette").onclick=()=>{
+
+  if(!profile)return;
+
+  let p=profiles[profile];
+
+  const set=(k,id)=>{
+    if(state[room][k])state[room][k]={id};
+  };
+
+  set("wall","warmwhite");
+
+  set("floor",room==="garden"?p[6]:p[7]);
+
+  for(let k of ["table","storage","upper","nightstand","beam","posts","slats"])
+    set(k,p[3]);
+
+  for(let k of ["sofa","headboard","cushion"])
+    set(k,p[4]);
+
+  for(let k of ["accent","lower","blanket"])
+    set(k,p[5]);
+
+  set("counter",p[6]);
+  set("backsplash",p[6]);
+  set("rug","boucle");
+  set("bedding","warmwhite");
+  set("furniture","rattan");
+
+  refreshEditor();
+
+  draw();
+
+  canvas.scrollIntoView({
+    behavior:"smooth",
+    block:"center"
   });
 
+};
+
+/* İNDİRME İŞLEMLERİ */
+
+function download(url,name){
+
+  let a=document.createElement("a");
+
+  a.href=url;
+
+  a.download=name;
+
+  document.body.append(a);
+
+  a.click();
+
+  a.remove();
+}
+
+$("saveImage").onclick=()=>
+  download(canvas.toDataURL("image/png"),"SofArt-"+room+".png");
+
+$("saveMaterials").onclick=()=>{
+
+  let list=[
+    "SofA²rt Design Studio",
+    T(R[room].name),
+    ""
+  ];
+
+  for(let [k,v] of Object.entries(R[room].s))
+    list.push(T(v[0])+" : "+T(mat(k).name)+" / "+mat(k).color);
+
+  list.push("",T("Mobilyalar|Furniture"));
+
+  for(let o of layouts[room])
+    list.push(T(o.name)+" · "+o.rot+"°");
+
+  let u=URL.createObjectURL(new Blob(
+    [list.join("\n")],
+    {type:"text/plain;charset=utf-8"}
+  ));
+
+  download(u,"SofArt-"+room+"-malzeme.txt");
+
+  setTimeout(()=>URL.revokeObjectURL(u),1000);
+
+};
+
+function signature(){
+
+  let el=$("signature");
+
+  el.replaceChildren();
+
+  for(let k of Object.keys(R[room].s)){
+
+    let d=document.createElement("div");
+
+    d.style.background=mat(k).color;
+
+    d.title=T(R[room].s[k][0]);
+
+    el.append(d);
+  }
+
+  $("signatureLabel").textContent=
+    T(R[room].name)+" · "+Object.keys(R[room].s).length+" "+T("yüzey|surfaces");
+}
+
+$("saveSignature").onclick=()=>{
+
+  let p=document.createElement("canvas");
+
+  p.width=1200;
+
+  p.height=750;
+
+  let g=p.getContext("2d");
+
+  g.fillStyle="#f6f2eb";
+  g.fillRect(0,0,1200,750);
+
+  g.fillStyle="#514438";
+  g.font="56px Georgia";
+  g.fillText("SofA²rt",58,88);
+
+  g.font="20px Arial";
+  g.fillText(T(R[room].name)+" / Design Signature",60,130);
+
+  g.drawImage(canvas,60,170,650,403);
+
+  let entries=Object.entries(R[room].s);
+
+  entries.forEach(([k,s],i)=>{
+
+    let m=mat(k),y=170+i*63;
+
+    g.fillStyle=m.color;
+    g.fillRect(755,y,75,50);
+
+    g.fillStyle="#514438";
+    g.font="16px Arial";
+    g.fillText(T(s[0]),850,y+17);
+
+    g.font="14px Arial";
+    g.fillText(m.color.toUpperCase(),850,y+40);
+
+  });
+
+  g.font="18px Georgia";
+
+  g.fillText("Architecture & Interior Design",60,670);
+
+  download(p.toDataURL("image/png"),"SofArt-design-signature.png");
+
+};
+
+/* ÖNCE VE SONRA - ÜÇ FARKLI MEKÂN */
+
+const transformStage=$("transformStage");
+const transformHandle=$("transformHandle");
+
+const transformScenes=[
+
+  {
+    name:"Salon|Living Room",
+    image:"donusum.jpg"
+  },
+
+  {
+    name:"Mutfak|Kitchen",
+    image:"donusum-mutfak.jpg"
+  },
+
+  {
+    name:"Yatak Odası|Bedroom",
+    image:"donusum-yatak.jpg"
+  }
+
+];
+
+let transformScene=0;
+let transformFrame=0;
+let transformProgress=0;
+let transformDrag=null;
+
+function updateTransformLabels(){
+
+  const scene=transformScenes[transformScene];
+
+  $("transformRoomLabel").textContent=
+    T("Önce ve Sonra|Before and After")+" · "+T(scene.name);
+
+  transformStage.setAttribute(
+    "aria-label",
+    T(scene.name)+" · "+T("Önce ve sonra karşılaştırması|Before and after comparison")
+  );
+
+  for(const [id,label] of [
+    ["transformPrev","Önceki mekân|Previous room"],
+    ["transformNext","Sonraki mekân|Next room"]
+  ]){
+
+    $(id).setAttribute("aria-label",T(label));
+
+    $(id).title=T(label);
+
+  }
+}
+
+function setTransform(value){
+
+  transformProgress=Math.max(0,Math.min(100,Math.round(value)));
+
+  transformStage.style.setProperty(
+    "--cut",
+    (100-transformProgress)+"%"
+  );
+
+  transformStage.dataset.stage=
+    transformProgress===0?"before":
+    transformProgress===100?"after":"both";
+
+  transformHandle.setAttribute(
+    "aria-valuenow",
+    String(transformProgress)
+  );
+
+  transformHandle.setAttribute(
+    "aria-valuetext",
+    transformProgress+"%"
+  );
+
+  transformHandle.setAttribute(
+    "aria-label",
+    T("Mekânın dönüşüm oranı|Room transformation progress")
+  );
+}
+
+function stopTransform(){
+
+  if(transformFrame)
+    cancelAnimationFrame(transformFrame);
+
+  transformFrame=0;
+}
+
+function showTransformScene(index){
+
+  stopTransform();
+
+  transformDrag=null;
+
+  transformScene=
+    (index+transformScenes.length)%transformScenes.length;
+
+  transformStage.style.setProperty(
+    "--transform-image",
+    'url("'+transformScenes[transformScene].image+'")'
+  );
+
+  setTransform(0);
+
+  updateTransformLabels();
+
+}
+
+/* SAĞ VE SOL MEKÂN GEÇİŞ OKLARI */
+
+$("transformPrev").onclick=()=>{
+
+  showTransformScene(transformScene-1);
+
+};
+
+$("transformNext").onclick=()=>{
+
+  showTransformScene(transformScene+1);
+
+};
+
+/* GÖRSELLERİ ÖNCEDEN YÜKLE */
+
+if(typeof Image!=="undefined"){
+
+  for(const scene of transformScenes){
+
+    let preload=new Image();
+
+    preload.src=scene.image;
+
+  }
+
+}
+
+/* OTOMATİK DÖNÜŞÜM */
+
+$("startTransform").onclick=()=>{
+
+  stopTransform();
+
+  setTransform(0);
+
+  if(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches){
+
+    setTransform(100);
+
+    return;
+
+  }
+
+  let began=null;
+
+  function tick(now){
+
+    if(began===null)began=now;
+
+    let p=Math.min(1,(now-began)/2200);
+
+    setTransform(100*p*p*(3-2*p));
+
+    if(p<1){
+
+      transformFrame=requestAnimationFrame(tick);
+
+    }else{
+
+      transformFrame=0;
+
+    }
+  }
+
+  transformFrame=requestAnimationFrame(tick);
+
+};
+
+/* FOTOĞRAFIN ÜZERİNDEKİ SÜRÜKLEME ÇİZGİSİ */
+
+transformHandle.addEventListener("pointerdown",e=>{
+
+  if(e.button!==0&&e.pointerType==="mouse")return;
+
+  stopTransform();
+
+  e.preventDefault();
+
+  transformHandle.focus?.({preventScroll:true});
+
+  transformDrag={
+
+    id:e.pointerId,
+
+    x:e.clientX,
+
+    value:transformProgress
+
+  };
+
+  transformHandle.setPointerCapture?.(e.pointerId);
+
 });
+
+transformHandle.addEventListener("pointermove",e=>{
+
+  if(!transformDrag||transformDrag.id!==e.pointerId)return;
+
+  let width=Math.max(
+    1,
+    transformStage.getBoundingClientRect().width-40
+  );
+
+  setTransform(
+    transformDrag.value+
+    (transformDrag.x-e.clientX)*100/width
+  );
+
+});
+
+for(let event of [
+  "pointerup",
+  "pointercancel",
+  "lostpointercapture"
+]){
+
+  transformHandle.addEventListener(event,()=>{
+
+    transformDrag=null;
+
+  });
+
+}
+
+transformHandle.addEventListener("keydown",e=>{
+
+  let next=transformProgress;
+
+  if(e.key==="ArrowLeft"||e.key==="ArrowUp"){
+
+    next+=5;
+
+  }else if(e.key==="ArrowRight"||e.key==="ArrowDown"){
+
+    next-=5;
+
+  }else if(e.key==="Home"){
+
+    next=0;
+
+  }else if(e.key==="End"){
+
+    next=100;
+
+  }else{
+
+    return;
+
+  }
+
+  e.preventDefault();
+
+  stopTransform();
+
+  setTransform(next);
+
+});
+
+showTransformScene(0);
+
+/* TÜRKÇE VE İNGİLİZCE DİL SEÇENEĞİ */
+
+function translate(){
+
+  document.documentElement.lang=lang;
+
+  document.querySelectorAll("[data-t]").forEach(e=>{
+
+    e.textContent=T(e.dataset.t);
+
+  });
+
+  $("tr").classList.toggle("active",lang==="tr");
+
+  $("en").classList.toggle("active",lang==="en");
+
+  $("search").placeholder=
+    T("Renk veya malzeme ara|Search color or material");
+
+  document.title=
+    "SofA²rt | "+T("Mimarlık ve İç Mimarlık|Architecture & Interior Design");
+
+  $("openStudio").textContent=$("studioPanel").hidden
+
+    ?T("Tasarım stüdyosunu aç|Open design studio")
+
+    :T("Tasarım stüdyosunu kapat|Close design studio");
+
+  put("sofart-language",lang);
+
+  setTransform(transformProgress);
+
+  updateTransformLabels();
+
+  applyTheme();
+
+  initQuiz();
+
+  refresh();
+
+  draw();
+
+}
+
+/* AYDINLIK VE KARANLIK MOD */
+
+function applyTheme(){
+
+  document.documentElement.dataset.theme=theme;
+
+  $("theme").setAttribute(
+
+    "aria-label",
+
+    theme==="dark"
+
+      ?T("Aydınlık moda geç|Switch to light mode")
+
+      :T("Karanlık moda geç|Switch to dark mode")
+
+  );
+
+  put("sofart-theme",theme);
+
+}
+
+$("theme").onclick=()=>{
+
+  theme=theme==="dark"?"light":"dark";
+
+  applyTheme();
+
+};
+
+$("tr").onclick=()=>{
+
+  lang="tr";
+
+  translate();
+
+};
+
+$("en").onclick=()=>{
+
+  lang="en";
+
+  translate();
+
+};
+
+/* TASARIM STÜDYOSUNU AÇ VE KAPAT */
+
+$("openStudio").onclick=()=>{
+
+  let panel=$("studioPanel");
+
+  panel.hidden=!panel.hidden;
+
+  $("openStudio").textContent=panel.hidden
+
+    ?T("Tasarım stüdyosunu aç|Open design studio")
+
+    :T("Tasarım stüdyosunu kapat|Close design studio");
+
+  if(!panel.hidden){
+
+    draw();
+
+    panel.scrollIntoView({
+
+      behavior:"smooth",
+
+      block:"start"
+
+    });
+
+  }
+
+};
+
+/* SİTEYİ BAŞLAT */
+
+applyTheme();
+
+translate();
 
 </script>
 
